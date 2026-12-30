@@ -59,6 +59,26 @@ for i in range(2):
         k[3 + i].metric(f"Beta vs {blist[i][0]}", pui.num(blist[i][1]["beta_weighted"]),
                         help=f"Σ wᵢβᵢ. Regression beta of the portfolio series: {blist[i][1]['beta_regression']:.2f}")
 pui.imetric(k[5], "Diversification ratio", pui.num(s["div_ratio"]), f"Eff. N {s['eff_n']:.1f}")
+k = st.columns(6)
+pui.imetric(k[0], "Avg correlation", pui.num(s["avg_corr_equal"], 3), "equal-weighted avg",
+            help="Average of all pairwise correlations between holdings, ignoring weights -- the same "
+                 "'Portfolio Correlation (Equal Weights)' as the TFSA_WEEKLY_VOL sheet. Time-independent, so not annualised.")
+pui.imetric(k[1], "Avg correlation", pui.num(s["avg_corr_weighted"], 3), "weight-implied avg",
+            help="The single average correlation that, with today's weights and volatilities, reproduces σp: "
+                 "(σp² − Σwᵢ²σᵢ²) / ((Σwᵢσᵢ)² − Σwᵢ²σᵢ²).")
+for i in range(2):
+    if i < len(blist):
+        b = blist[i][1]
+        pui.imetric(k[2 + i], f"ρ vs {blist[i][0]}", pui.num(b["correlation"], 3),
+                    f"R² {b['r2']:.2f}" if b["r2"] == b["r2"] else None,
+                    help="Correlation of the portfolio's own return series with the benchmark (R² = share of "
+                         "portfolio variance explained by the benchmark).")
+if blist:
+    b = blist[0][1]
+    pui.imetric(k[4], "Tracking error", pui.pct(b["tracking_error"]),
+                f"vs {blist[0][0]} · IR {b['info_ratio']:.2f}" if b["info_ratio"] == b["info_ratio"] else None)
+pui.imetric(k[5], "Return skew", pui.num(s["skew"]), f"excess kurtosis {pui.num(s['excess_kurt'])}",
+            help="Negative skew and positive excess kurtosis = fatter left tail than a normal distribution.")
 st.caption(f"{s['n_assets']} holdings with data · {s['obs']} {cfg['frequency'].lower()} observations "
            f"({s['start']:%Y-%m-%d} → {s['end']:%Y-%m-%d}) · money amounts in {ccy_lbl}.")
 if s["dropped"]:
