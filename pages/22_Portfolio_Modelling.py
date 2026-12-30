@@ -3,6 +3,7 @@ import pandas as pd
 import plotly.graph_objects as go
 import streamlit as st
 
+from src import glossary as gl
 from src import portfolio as pf
 from src import portfolio_ui as pui
 from src import universe as uni
@@ -207,16 +208,19 @@ for n, tab in zip(names, tab_objs[: len(names)]):
             a = s[key] if bkey is None else s["bench"][bkey]["beta_weighted"]
             b = base_s[key] if bkey is None else base_s["bench"][bkey]["beta_weighted"]
             return f"{(a - b) * (100 if fmt is pui.pct else 1):+.2f}{'pp' if fmt is pui.pct else ''}"
-        m[0].metric("Volatility", pui.pct(s["vol"]), _d("vol"), delta_color="inverse")
-        m[1].metric("Exp. return", pui.pct(s["exp_return"]), _d("exp_return"))
-        m[2].metric("Sharpe", pui.num(s["sharpe"]), _d("sharpe", pui.num))
-        m[3].metric(f"VaR {cfg['conf']:.0%} {cfg['h']}d", pui.pct(s["var_param"]), _d("var_param"), delta_color="inverse")
-        m[4].metric("Max DD", pui.pct(s["max_dd"]), _d("max_dd"))
+        m[0].metric("Volatility", pui.pct(s["vol"]), _d("vol"), delta_color="inverse", help=pui.tip("port_vol"))
+        m[1].metric("Exp. return", pui.pct(s["exp_return"]), _d("exp_return"), help=pui.tip("exp_return"))
+        m[2].metric("Sharpe", pui.num(s["sharpe"]), _d("sharpe", pui.num), help=pui.tip("sharpe"))
+        m[3].metric(f"VaR {cfg['conf']:.0%} {cfg['h']}d", pui.pct(s["var_param"]), _d("var_param"), delta_color="inverse", help=pui.tip("var_param"))
+        m[4].metric("Max DD", pui.pct(s["max_dd"]), _d("max_dd"), help=pui.tip("mdd"))
         blist = list(s["bench"].keys())
         for i in range(min(3, len(blist))):
             pui.imetric(m[5 + i], f"β {blist[i]}", pui.num(s["bench"][blist[i]]["beta_weighted"]),
-                            _d("vol", pui.num, blist[i]) if base_s is not None else None)
+                            _d("vol", pui.num, blist[i]) if base_s is not None else None, help=pui.tip("beta_weighted"))
+        st.caption("Small numbers under each metric = change versus *Current* (pp = percentage points). Hover ⓘ for definitions.")
         st.plotly_chart(pui.bar_weight_vs_risk(s["risk"], labels), width="stretch", key=f"rc_{n}")
+        pui.explain("weight", "port_vol", "exp_return", "sharpe", "var_param", "mdd", "beta_weighted", "pct_risk", "ctr",
+                    "w_ew", "w_iv", "w_ib", "w_erc", "w_mv", "w_ms", "target_vol", "max_weight")
         sv1, sv2 = st.columns([2, 1])
         save_name = sv1.text_input("Save this scenario as a model portfolio named", value=f"{n}", key=f"svn_{n}")
         if sv2.button("💾 Save as model", key=f"sv_{n}", width="stretch"):
@@ -260,6 +264,8 @@ with tab_objs[ti]:
         for i in comp.index:
             disp.loc[i] = [pui.pct(v) if i in pct_rows else (pui.money(v) if "money" in i else pui.num(v, 2 if i != "Holdings" else 0))
                            for v in comp.loc[i]]
+        disp.insert(0, "What it is", [(gl.lookup(i) or {}).get("name", "") if i != "Holdings" else "Number of holdings with data"
+                                      for i in disp.index])
         st.dataframe(disp, width="stretch", height=36 * len(disp) + 40)
         st.caption("On the scenario tabs, the small deltas under each metric are versus *Current* (pp = percentage points).")
 
@@ -293,8 +299,9 @@ with tab_objs[ti]:
         wt = pui.as_pct(wt.sort_values(wcols[0], ascending=False), wcols)
         st.markdown("**Weights by scenario**")
         st.dataframe(wt, width="stretch", column_config=pui.pct_cols(wt, wcols))
-        pui.formulas("Portfolio variance & volatility", "Expected portfolio return", "Sharpe ratio", "Parametric VaR",
-                     "Historical VaR", "Diversification", "Beta")
+        pui.explain("port_vol", "exp_return", "cagr", "sharpe", "sortino", "mdd", "var_param", "var_hist", "cvar",
+                    "div_ratio", "eff_n", "avg_corr_equal", "avg_corr_weighted", "beta_weighted", "tracking_error", "corr",
+                    "var_money", "weight")
 
 # --------------------------------------------------------------------------
 # Optimiser & efficient frontier
@@ -347,7 +354,8 @@ with tab_objs[ti + 1]:
             w_ = o["res"][which]
             put_scenario(which, pd.DataFrame({"ticker": w_.index, "name": [labels.get(t, t) for t in w_.index], "weight": w_.values}))
             st.rerun()
-    pui.formulas("Weighting schemes", "Risk contribution")
+    pui.explain("frontier", "w_mv", "w_ms", "w_erc", "w_iv", "w_ew", "w_ib", "max_weight", "ann_vol", "ann_return",
+                "sharpe", "mctr", "ctr", "pct_risk")
 
 # --------------------------------------------------------------------------
 # Stress tests
@@ -393,7 +401,7 @@ with tab_objs[ti + 2]:
             dd_ = pui.as_pct(d[["label", "weight", "return", "contribution", "source"]], ["weight", "return", "contribution"])
             with st.expander("All holdings"):
                 st.dataframe(dd_, hide_index=True, width="stretch", column_config=pui.pct_cols(dd_, ["weight", "return", "contribution"]))
-        pui.formulas("Stress test")
+        pui.explain("stress", "beta", "fx")
 
         st.divider()
         st.markdown("#### Hypothetical factor shock")
@@ -427,7 +435,7 @@ with tab_objs[ti + 2]:
                 Ld = L.copy()
                 Ld.index = [labels.get(t, t) for t in Ld.index]
                 st.dataframe(Ld.round(3), width="stretch")
-            pui.formulas("Factor shock")
+            pui.explain("factor_shock", "factor_loading", "r2", "jensen")
 
 # --------------------------------------------------------------------------
 # Monte Carlo
@@ -462,7 +470,7 @@ with tab_objs[ti + 3]:
             for c in ("P(loss)", "P(reach goal)"):
                 t[c] = t[c].map(lambda v: pui.pct(v, 1))
             st.dataframe(t, hide_index=True, width="stretch")
-        pui.formulas("Monte Carlo projection")
+        pui.explain("monte_carlo", "exp_return", "port_vol")
 
 # --------------------------------------------------------------------------
 # Rebalance
@@ -489,7 +497,8 @@ with tab_objs[ti + 4]:
         b1, b2, b3 = st.columns(3)
         b1.metric("Buys", pui.money(tl.loc[tl["trade value"] > 0, "trade value"].sum(), cfg["base"]))
         b2.metric("Sells", pui.money(-tl.loc[tl["trade value"] < 0, "trade value"].sum(), cfg["base"]))
-        b3.metric("Turnover", pui.pct(tl["Δ weight"].abs().sum() / 2, 1))
+        b3.metric("Turnover", pui.pct(tl["Δ weight"].abs().sum() / 2, 1), help=pui.tip("turnover"))
         st.caption("Units are approximate (latest close, base currency, JSE prices converted from cents). Check "
                    "sub-account limits (e.g. TFSA contribution caps) and costs before trading.")
         st.download_button("⬇️ Trade list (CSV)", tl.to_csv().encode(), f"trades_to_{tgt}.csv")
+        pui.explain("weight", "turnover")
