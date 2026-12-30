@@ -11,6 +11,7 @@ import plotly.graph_objects as go
 import streamlit as st
 
 from src import data, indicators
+from src import glossary as gl
 from src import portfolio as pf
 from src import universe as uni
 from src.theme import ACCENT, BORDER, DOWN, MUTED, TEXT, UP
@@ -202,7 +203,21 @@ def money(x, ccy="R"):
 
 
 def pct_cols(df: pd.DataFrame, cols, d=2) -> dict:
-    return {c: st.column_config.NumberColumn(c, format=f"%.{d}f%%") for c in cols if c in df.columns}
+    """Column config for st.dataframe: % formatting for `cols`, and a hover explanation
+    (what it is, formula, how to read it) on every column the glossary knows."""
+    out = {}
+    for c in df.columns:
+        tip = gl.tooltip(str(c)) or None
+        if c in cols:
+            out[c] = st.column_config.NumberColumn(str(c), format=f"%.{d}f%%", help=tip)
+        elif tip:
+            out[c] = st.column_config.Column(str(c), help=tip)
+    return out
+
+
+def tip(key: str) -> str:
+    """Hover text for a metric: definition, formula, interpretation."""
+    return gl.tooltip(key)
 
 
 def as_pct(df: pd.DataFrame, cols) -> pd.DataFrame:
@@ -213,13 +228,45 @@ def as_pct(df: pd.DataFrame, cols) -> pd.DataFrame:
     return df
 
 
-def formulas(*keys, title="📐 How these numbers are calculated", expanded=False):
+# Old formula names (pf.FORMULAS) -> glossary keys, so legacy calls still work
+_OLD = {"Returns": ["returns"], "Annualised return": ["ann_return", "cagr"], "Annualised volatility": ["ann_vol"],
+        "Covariance matrix": ["cov"], "Portfolio variance & volatility": ["port_vol"],
+        "Expected portfolio return": ["exp_return"], "Sharpe ratio": ["sharpe"], "Sortino ratio": ["sortino", "downside_dev"],
+        "Beta": ["beta", "beta_weighted", "beta_regression"], "Correlation": ["corr", "avg_corr_equal", "avg_corr_weighted"],
+        "Risk contribution": ["mctr", "ctr", "pct_risk"], "Parametric VaR": ["var", "var_param"],
+        "Historical VaR": ["var_hist"], "Expected Shortfall (CVaR)": ["cvar"], "Cornish-Fisher VaR": ["var_cf"],
+        "Monte Carlo VaR": ["var_mc"], "Maximum drawdown": ["mdd", "calmar"], "Diversification": ["div_ratio", "eff_n"],
+        "Tracking error & information ratio": ["tracking_error", "info_ratio", "jensen", "treynor"],
+        "Weighting schemes": ["w_ew", "w_iv", "w_ib", "w_erc", "w_mv", "w_ms"],
+        "Target volatility & beta hedge": ["target_vol", "beta_hedge"], "Stress test": ["stress"],
+        "Factor shock": ["factor_shock", "factor_loading"], "Monte Carlo projection": ["monte_carlo"],
+        "Marginal impact of a new position": ["marginal_impact"]}
+
+
+def explain(*keys, title="📖 What these numbers mean — definitions & formulas", expanded=False):
+    """Expander with, for each term: full name and acronym, what it is, the formula, and how to read it."""
+    flat = []
+    for k in keys:
+        for kk in _OLD.get(k, [k]):
+            if kk in gl.G and kk not in flat:
+                flat.append(kk)
+    if not flat:
+        return
     with st.expander(title, expanded=expanded):
-        for k in keys:
-            latex, text = pf.FORMULAS[k]
-            st.markdown(f"**{k}**")
-            st.latex(latex)
-            st.caption(text)
+        for k in flat:
+            e = gl.G[k]
+            head = e["name"] + (f"  ·  **{e['abbr']}**" if e["abbr"] else "")
+            st.markdown(f"##### {head}")
+            st.markdown(e["meaning"])
+            if e["latex"]:
+                st.latex(e["latex"])
+            if e["read"]:
+                st.caption(f"**How to read it:** {e['read']}")
+        st.caption("Notation: P = periods per year · w = weights · Σ = covariance matrix · σ = volatility · "
+                   "r_f = risk-free rate · m = benchmark. Full glossary on the **Risk Formulas** page.")
+
+
+formulas = explain  # backwards-compatible name
 
 
 # --------------------------------------------------------------------------
@@ -385,11 +432,11 @@ def single_asset_tabs(ticker: str, md: pf.MarketData, label: str, key: str, port
             st.info("Not enough data.")
         else:
             m = st.columns(5)
-            m[0].metric("Mean", pct(stats_["Mean"], 3))
-            m[1].metric("Std dev", pct(stats_["Standard Deviation"], 3))
-            m[2].metric("Skew", num(stats_["Skewness"]))
-            m[3].metric("Excess kurtosis", num(stats_["Kurtosis"]))
-            m[4].metric("Ann. std dev", pct(stats_["Annualised Std Dev"], 1), help=f"Annualised mean {pct(stats_['Annualised Mean'], 1)}")
+            m[0].metric("Mean", pct(stats_["Mean"], 3), help="Average return per period (not annualised).")
+            m[1].metric("Std dev", pct(stats_["Standard Deviation"], 3), help="Standard deviation per period: s = √(Σ(r − r̄)² / (N − 1)). Annualise with × √P.")
+            m[2].metric("Skew", num(stats_["Skewness"]), help=tip("skew"))
+            m[3].metric("Excess kurtosis", num(stats_["Kurtosis"]), help=tip("kurtosis"))
+            m[4].metric("Ann. std dev", pct(stats_["Annualised Std Dev"], 1), help=tip("ann_vol") + f"\n\nAnnualised mean: {pct(stats_['Annualised Mean'], 1)}")
             bins = indicators.distribution_bins(series)
             c1, c2 = st.columns([2, 1])
             with c1:
@@ -414,6 +461,7 @@ def single_asset_tabs(ticker: str, md: pf.MarketData, label: str, key: str, port
             e1.dataframe(ed["bands"], hide_index=True, width="stretch")
             e2.markdown("**Positive / negative periods**")
             e2.dataframe(ed["buckets"], hide_index=True, width="stretch")
+        explain("dor_returns", "std_error", "percentile", "sigma_bands", "skew", "kurtosis", "ann_vol")
 
     with t2:
         ppy = pf.PERIODS_PER_YEAR[tf]
@@ -425,8 +473,8 @@ def single_asset_tabs(ticker: str, md: pf.MarketData, label: str, key: str, port
             last = vol.dropna(how="all").iloc[-1]
             cc = st.columns(len(wins) + 1)
             for c, w in zip(cc, wins):
-                c.metric(f"{w}-period vol", pct(last[f"{w}-period"], 1))
-            cc[-1].metric("Full-lookback vol", pct(r_base.std() * np.sqrt(ppy), 1))
+                c.metric(f"{w}-period vol", pct(last[f"{w}-period"], 1), help=tip("rolling") + "\n\n" + tip("ann_vol"))
+            cc[-1].metric("Full-lookback vol", pct(r_base.std() * np.sqrt(ppy), 1), help=tip("ann_vol"))
             st.plotly_chart(line_chart(vol, "Annualised volatility"), width="stretch", key=f"{key}_rv")
         # vol cone: distribution of rolling vol per window
         cone = []
@@ -460,6 +508,8 @@ def single_asset_tabs(ticker: str, md: pf.MarketData, label: str, key: str, port
         fig.update_yaxes(ticksuffix="%", title="True Range %")
         a2.plotly_chart(_layout(fig, 320, showlegend=False), width="stretch", key=f"{key}_atr")
 
+        explain("rolling", "ann_vol", "vol_cone", "tr", "atr")
+
     with t3:
         r_base = md.returns[ticker] if ticker in md.returns else pd.Series(dtype=float)
         benches = md.bench_returns.copy()
@@ -482,7 +532,7 @@ def single_asset_tabs(ticker: str, md: pf.MarketData, label: str, key: str, port
         f2 = line_chart(rc, "Rolling correlation", pct_axis=False, h=320)
         f2.update_yaxes(range=[-1, 1])
         c2.plotly_chart(f2, width="stretch", key=f"{key}_rc")
-        formulas("Beta", "Correlation")
+        explain("beta", "corr", "r2", "rolling")
 
     with t4:
         pb = md.prices_base[ticker].dropna() if ticker in md.prices_base else pd.Series(dtype=float)
@@ -496,3 +546,4 @@ def single_asset_tabs(ticker: str, md: pf.MarketData, label: str, key: str, port
             prs = indicators.period_returns(md.prices_local[ticker].dropna())
             if prs:
                 st.dataframe(pd.DataFrame([{k: f"{v:.2f}%" for k, v in prs.items()}]), hide_index=True, width="stretch")
+        explain("fx", "mdd", "period_returns")
