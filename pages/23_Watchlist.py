@@ -30,10 +30,17 @@ with st.expander("➕ Quick-add to a watchlist"):
     sel = q1.multiselect("Search", sorted(lab), key="wl_q")
     typed = q2.text_input("or tickers", key="wl_typed", placeholder="MP, ONDS, WDC")
     target = q3.text_input("Watchlist name", value=wl_name or "Ideas", key="wl_target")
+    idx_add = st.multiselect("...or add every constituent of an index", uni.index_options(instruments), key="wl_idx",
+                             help="Creates/extends the watchlist with all members (S&P 500 = ~500 names; analysis of large lists is slower).")
     if st.button("Add to watchlist"):
         new = [lab[s] for s in sel] + [t.strip().upper() for t in typed.split(",") if t.strip()]
+        for ix in idx_add:
+            new += uni.members_of(ix)["yf_ticker"].tolist()
         base = pui.get_holdings("watchlist", target) if target in pui.available("watchlist") else pd.DataFrame(columns=pf.HOLDING_COLUMNS)
-        rows = pd.DataFrame({"ticker": new, "name": [pf.lookup_name(t, instruments) for t in new], "account": "", "category": "",
+        new = list(dict.fromkeys(new))
+        cat = {t: ix for ix in idx_add for t in uni.members_of(ix)["yf_ticker"]}
+        rows = pd.DataFrame({"ticker": new, "name": [pf.lookup_name(t, instruments) for t in new], "account": "",
+                             "category": [cat.get(t, "") for t in new],
                              "value": np.nan, "weight": np.nan})
         merged = pd.concat([base, rows], ignore_index=True).drop_duplicates("ticker")
         pf.save_portfolio("watchlist", target, merged, "")
@@ -54,6 +61,10 @@ base_w = pf.aggregate_by_ticker(live[live["ticker"] != ""]) if live is not None 
 base_s = pf.portfolio_summary(md, base_w, cfg["conf"], cfg["h"], mc_sims=2000) if base_w is not None else None
 port = base_s["series"] if base_s and "error" not in base_s else None
 
+do_impact = len(cand) <= 60 or st.toggle(
+    f"Compute portfolio-impact columns for all {len(cand)} names (slow for large lists)", value=False, key="wl_do_imp")
+if port is not None and not do_impact:
+    st.caption("Δ / impact columns are off for this large list -- switch them on above, or analyse a smaller watchlist.")
 rows = []
 for t in cand:
     if t not in md.returns:
@@ -75,6 +86,7 @@ for t in cand:
         row[f"β {b}"] = pf.beta_to(r, md.bench_returns[b])[0]
     if port is not None:
         row["corr to portfolio"] = pf.beta_to(r, port)[1]
+    if port is not None and do_impact:
         mi = pf.marginal_impact(md, base_w[base_w.index.isin(md.returns.columns)], t, add_w, cfg["conf"], cfg["h"])
         row[f"Δ vol (+{add_w:.0%})"] = mi["Δ vol"]
         row[f"Δ VaR (+{add_w:.0%})"] = mi["Δ VaR"]
@@ -129,4 +141,5 @@ if a2.button("➕ Add to a modelling scenario", width="stretch", disabled=not pi
 if a3.button("🔬 Analyse selected", width="stretch", disabled=not pickd):
     st.session_state["pf_focus"] = {"kind": "watchlist", "name": wl_name, "tickers": pickd}
     st.switch_page("pages/24_Constituent_Analysis.py")
-pui.formulas("Marginal impact of a new position", "Beta", "Correlation", "Sharpe ratio")
+pui.explain("marginal_impact", "ann_return", "ann_vol", "sharpe", "mdd", "period_returns", "range52", "beta", "corr",
+            "port_vol", "var_param")
