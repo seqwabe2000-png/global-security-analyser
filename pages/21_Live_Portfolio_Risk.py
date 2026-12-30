@@ -40,47 +40,54 @@ labels = {r.ticker: (r.name[:28] if r.name else r.ticker) for r in hv.drop_dupli
 # Headline KPIs
 # --------------------------------------------------------------------------
 conf_lbl, hd = f"{cfg['conf']:.0%}", cfg["h"]
+T = pui.tip
 k = st.columns(6)
 k[0].metric(f"Value ({ccy_lbl})", pui.money_short(value_base, ccy_lbl) if value_base else "—",
-            help=f"Sum of holding values ({value_ccy}) × latest {value_ccy}/{ccy_lbl} rate.")
-k[1].metric("Volatility (ann.)", pui.pct(s["vol"]), help="σp = √(wᵀΣw), ex-ante with today's weights.")
-k[2].metric("Expected return (ann.)", pui.pct(s["exp_return"]), help="wᵀμ from historical mean returns.")
-k[3].metric("Sharpe", pui.num(s["sharpe"]), help=f"(μp − rf) / σp with rf = {cfg['rf']:.2%}")
-k[4].metric("Sortino", pui.num(s["sortino"]))
-k[5].metric("Max drawdown", pui.pct(s["max_dd"]))
+            help=f"Sum of holding values ({value_ccy}) × latest {value_ccy}/{ccy_lbl} FX rate, cash included.")
+k[1].metric("Volatility (ann.)", pui.pct(s["vol"]), help=T("port_vol"))
+k[2].metric("Exp. return (ann.)", pui.pct(s["exp_return"]), help=T("exp_return"))
+k[3].metric("Sharpe", pui.num(s["sharpe"]), help=T("sharpe") + f"\n\nr_f used: {cfg['rf']:.2%}")
+k[4].metric("Sortino", pui.num(s["sortino"]), help=T("sortino"))
+pui.imetric(k[5], "Max drawdown", pui.pct(s["max_dd"]), f"Calmar {pui.num(s['calmar'])}",
+            help=T("mdd") + "\n\n" + T("calmar"))
 k = st.columns(6)
-money_var = (lambda v: f" · {pui.money_short(v * value_base, ccy_lbl)} at risk") if value_base else (lambda v: "")
-pui.imetric(k[0], f"VaR {conf_lbl} {hd}d (param.)", pui.pct(s["var_param"]), money_var(s["var_param"]).strip(" ·") or None)
-pui.imetric(k[1], f"VaR {conf_lbl} {hd}d (hist.)", pui.pct(s["var_hist"]), money_var(s["var_hist"]).strip(" ·") or None)
-pui.imetric(k[2], f"CVaR / ES {conf_lbl} (hist.)", pui.pct(s["cvar_hist"]), money_var(s["cvar_hist"]).strip(" ·") or None)
+money_var = (lambda v: f"{hd}d · {pui.money_short(v * value_base, ccy_lbl)} at risk") if value_base else (lambda v: f"{hd}-day")
+pui.imetric(k[0], f"VaR {conf_lbl} param.", pui.pct(s["var_param"]), money_var(s["var_param"]),
+            help=T("var") + "\n\n" + T("var_param"))
+pui.imetric(k[1], f"VaR {conf_lbl} hist.", pui.pct(s["var_hist"]), money_var(s["var_hist"]),
+            help=T("var_hist"))
+pui.imetric(k[2], f"CVaR {conf_lbl} hist.", pui.pct(s["cvar_hist"]), money_var(s["cvar_hist"]),
+            help=T("cvar"))
 blist = list(s["bench"].items())
 for i in range(2):
     if i < len(blist):
-        k[3 + i].metric(f"Beta vs {blist[i][0]}", pui.num(blist[i][1]["beta_weighted"]),
-                        help=f"Σ wᵢβᵢ. Regression beta of the portfolio series: {blist[i][1]['beta_regression']:.2f}")
-pui.imetric(k[5], "Diversification ratio", pui.num(s["div_ratio"]), f"Eff. N {s['eff_n']:.1f}")
+        pui.imetric(k[3 + i], f"Beta vs {blist[i][0]}", pui.num(blist[i][1]["beta_weighted"]),
+                    f"regression β {blist[i][1]['beta_regression']:.2f}",
+                    help=T("beta_weighted") + "\n\n" + T("beta_regression"))
+pui.imetric(k[5], "Diversification", pui.num(s["div_ratio"]), f"Eff. N {s['eff_n']:.1f}",
+            help=T("div_ratio") + "\n\n" + T("eff_n"))
 k = st.columns(6)
-pui.imetric(k[0], "Avg correlation", pui.num(s["avg_corr_equal"], 3), "equal-weighted avg",
-            help="Average of all pairwise correlations between holdings, ignoring weights -- the same "
-                 "'Portfolio Correlation (Equal Weights)' as the TFSA_WEEKLY_VOL sheet. Time-independent, so not annualised.")
-pui.imetric(k[1], "Avg correlation", pui.num(s["avg_corr_weighted"], 3), "weight-implied avg",
-            help="The single average correlation that, with today's weights and volatilities, reproduces σp: "
-                 "(σp² − Σwᵢ²σᵢ²) / ((Σwᵢσᵢ)² − Σwᵢ²σᵢ²).")
+pui.imetric(k[0], "Avg correlation", pui.num(s["avg_corr_equal"], 3), "equal-weighted avg", help=T("avg_corr_equal"))
+pui.imetric(k[1], "Avg correlation", pui.num(s["avg_corr_weighted"], 3), "weight-implied avg", help=T("avg_corr_weighted"))
 for i in range(2):
     if i < len(blist):
         b = blist[i][1]
         pui.imetric(k[2 + i], f"ρ vs {blist[i][0]}", pui.num(b["correlation"], 3),
-                    f"R² {b['r2']:.2f}" if b["r2"] == b["r2"] else None,
-                    help="Correlation of the portfolio's own return series with the benchmark (R² = share of "
-                         "portfolio variance explained by the benchmark).")
+                    f"R² {b['r2']:.2f}" if b["r2"] == b["r2"] else None, help=T("corr") + "\n\n" + T("r2"))
 if blist:
     b = blist[0][1]
     pui.imetric(k[4], "Tracking error", pui.pct(b["tracking_error"]),
-                f"vs {blist[0][0]} · IR {b['info_ratio']:.2f}" if b["info_ratio"] == b["info_ratio"] else None)
-pui.imetric(k[5], "Return skew", pui.num(s["skew"]), f"excess kurtosis {pui.num(s['excess_kurt'])}",
-            help="Negative skew and positive excess kurtosis = fatter left tail than a normal distribution.")
+                f"vs {blist[0][0]} · IR {b['info_ratio']:.2f}" if b["info_ratio"] == b["info_ratio"] else None,
+                help=T("tracking_error") + "\n\n" + T("info_ratio"))
+pui.imetric(k[5], "Return skew", pui.num(s["skew"]), f"ex. kurtosis {pui.num(s['excess_kurt'])}",
+            help=T("skew") + "\n\n" + T("kurtosis"))
 st.caption(f"{s['n_assets']} holdings with data · {s['obs']} {cfg['frequency'].lower()} observations "
-           f"({s['start']:%Y-%m-%d} → {s['end']:%Y-%m-%d}) · money amounts in {ccy_lbl}.")
+           f"({s['start']:%Y-%m-%d} → {s['end']:%Y-%m-%d}) · money amounts in {ccy_lbl}. "
+           "Hover ⓘ on any number for its definition and formula.")
+pui.explain("port_vol", "exp_return", "sharpe", "sortino", "downside_dev", "mdd", "calmar", "var", "var_param", "var_hist",
+            "cvar", "var_money", "beta", "beta_weighted", "beta_regression", "div_ratio", "eff_n", "avg_corr_equal",
+            "avg_corr_weighted", "corr", "r2", "tracking_error", "info_ratio", "skew", "kurtosis", "rf",
+            title="📖 What the headline numbers mean — definitions, formulas, how to read them")
 if s["dropped"]:
     st.warning(f"Excluded (no data): {', '.join(s['dropped'])}")
 
@@ -107,7 +114,7 @@ with tabs[0]:
     tbl["ann. vol"] = np.sqrt(np.diag(s["cov"].loc[tbl.index, tbl.index]))
     tbl = pui.as_pct(tbl.sort_values("% risk", ascending=False), ["weight", "MCTR", "CTR", "% risk", "ann. vol"])
     st.dataframe(tbl, width="stretch", column_config=pui.pct_cols(tbl, ["weight", "MCTR", "CTR", "% risk", "ann. vol"]))
-    pui.formulas("Covariance matrix", "Portfolio variance & volatility", "Risk contribution", "Diversification")
+    pui.explain("weight", "cov", "port_vol", "mctr", "ctr", "pct_risk", "risk_weight", "top5", "ann_vol", "div_ratio", "eff_n")
 
 # --------------------------------------------------------------------------
 with tabs[1]:
@@ -150,7 +157,8 @@ with tabs[1]:
         if value_base:
             notional = pf.beta_hedge(value_base, port_b, tgt, hb)
             h3.metric("Notional to short (+) / buy (−)", pui.money(notional, ccy_lbl))
-    pui.formulas("Beta", "Tracking error & information ratio", "Target volatility & beta hedge")
+    pui.explain("beta", "beta_weighted", "beta_regression", "corr", "r2", "tracking_error", "info_ratio", "jensen", "treynor",
+                "capture", "ann_vol", "ann_return", "beta_hedge")
 
 # --------------------------------------------------------------------------
 with tabs[2]:
@@ -174,7 +182,7 @@ with tabs[2]:
     p1.dataframe(pairs.nlargest(10, "ρ").round(3), hide_index=True, width="stretch")
     p2.markdown("**Least correlated pairs** (best diversifiers)")
     p2.dataframe(pairs.nsmallest(10, "ρ").round(3), hide_index=True, width="stretch")
-    pui.formulas("Correlation")
+    pui.explain("corr", "avg_corr_equal", "avg_corr_weighted", "cov")
 
 # --------------------------------------------------------------------------
 with tabs[3]:
@@ -213,7 +221,7 @@ with tabs[3]:
     st.markdown(f"**Backtest:** one-period parametric VaR = {pui.pct(one)}; actual breach rate "
                 f"**{pui.pct(breaches, 1)}** vs expected {pui.pct(1 - cfg['conf'], 1)} "
                 f"({'fat tails -- parametric understates risk' if breaches > 1.25 * (1 - cfg['conf']) else 'consistent'}).")
-    pui.formulas("Parametric VaR", "Historical VaR", "Expected Shortfall (CVaR)", "Cornish-Fisher VaR", "Monte Carlo VaR")
+    pui.explain("var", "horizon", "var_param", "var_hist", "cvar", "var_cf", "var_mc", "var_money", "skew", "kurtosis", "var_backtest")
 
 # --------------------------------------------------------------------------
 with tabs[4]:
@@ -241,7 +249,7 @@ with tabs[4]:
     ydf.index.name = "Year"
     st.markdown("**Calendar-year returns (%)**")
     st.dataframe(ydf.T, width="stretch")
-    pui.formulas("Annualised return", "Maximum drawdown", "Sortino ratio")
+    pui.explain("returns", "cagr", "realised_vol", "downside_dev", "calmar", "mdd", "fx")
 
 # --------------------------------------------------------------------------
 with tabs[5]:
@@ -257,6 +265,7 @@ with tabs[5]:
         f = pui.line_chart(rs[[c for c in rs.columns if c.startswith("corr")]], "Rolling correlation", pct_axis=False, h=300)
         f.update_yaxes(range=[-1, 1])
         st.plotly_chart(f, width="stretch")
+    pui.explain("rolling", "ann_vol", "beta", "corr")
 
 # --------------------------------------------------------------------------
 with tabs[6]:
@@ -278,6 +287,7 @@ with tabs[6]:
         st.plotly_chart(pui._layout(fig, 340), width="stretch")
         st.caption("Stand-alone metrics treat each group as its own portfolio. '% of total risk' is its contribution "
                    "to the whole portfolio's volatility (sums to 100%).")
+    pui.explain("weight", "pct_risk", "ctr", "ann_vol", "exp_return", "sharpe", "mdd", "var_param", "beta_weighted")
 
 # --------------------------------------------------------------------------
 with tabs[7]:
@@ -287,10 +297,18 @@ with tabs[7]:
     at.insert(1, "account", acc.reindex(at.index).fillna(""))
     pc = ["weight", "ann_return", "cagr", "ann_vol", "max_dd", "var_param", "var_hist", "MCTR", "CTR", "pct_risk"]
     at = pui.as_pct(at.sort_values("weight", ascending=False), pc)
+    nice = {"ann_return": "Ann. return", "cagr": "CAGR", "ann_vol": "Ann. vol", "sharpe": "Sharpe", "sortino": "Sortino",
+            "max_dd": "Max DD", "var_param": f"VaR {conf_lbl} {hd}d (param)", "var_hist": f"VaR {conf_lbl} {hd}d (hist)",
+            "pct_risk": "% risk"}
+    nice.update({c: "β " + c[5:] for c in at.columns if c.startswith("beta_")})
+    nice.update({c: "ρ " + c[5:] for c in at.columns if c.startswith("corr_")})
+    at = at.rename(columns=nice)
+    pc = [nice.get(c, c) for c in pc]
     st.dataframe(at.round(3), width="stretch", height=600, column_config=pui.pct_cols(at, pc))
     st.download_button("⬇️ Download table (CSV)", at.to_csv().encode(), f"{name}_risk_{pd.Timestamp.today():%Y%m%d}.csv")
     focus = st.multiselect("Drill into constituents", list(at.index), format_func=lambda t: labels.get(t, t), key="live_focus")
     if focus and st.button("Open in Constituent Analysis →"):
         st.session_state["pf_focus"] = {"kind": "live", "name": name, "tickers": focus}
         st.switch_page("pages/24_Constituent_Analysis.py")
-    pui.formulas("Annualised return", "Annualised volatility", "Sharpe ratio", "Sortino ratio", "Beta")
+    pui.explain("weight", "obs", "ann_return", "cagr", "ann_vol", "sharpe", "sortino", "mdd", "var_param", "var_hist", "mctr",
+                "ctr", "pct_risk", "beta", "corr")
