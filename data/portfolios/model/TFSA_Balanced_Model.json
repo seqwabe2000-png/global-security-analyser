@@ -1,7 +1,7 @@
 {
   "name": "TFSA_Balanced_Model",
   "kind": "model",
-  "saved_at": "2026-09-28T19:52:56",
+  "saved_at": "2026-09-29T07:27:29",
   "notes": "Example model: TFSA ETF mix with 5% cash",
   "meta": {},
   "holdings": [

@@ -1,7 +1,7 @@
 {
   "name": "Ideas",
   "kind": "watchlist",
-  "saved_at": "2026-09-28T19:52:56",
+  "saved_at": "2026-09-29T07:27:29",
   "notes": "Names from the older weights sheet not currently held",
   "meta": {},
   "holdings": [
@@ -15,7 +15,7 @@
     },
     {
       "ticker": "ONDS",
-      "name": "Ondas Inc",
+      "name": "Ondas Holdings Inc",
       "account": "",
       "category": "Idea",
       "value": null,
@@ -47,7 +47,7 @@
     },
     {
       "ticker": "GDX",
-      "name": "Vaneck Gold Miners",
+      "name": "VanEck Gold Miners ETF",
       "account": "",
       "category": "Idea",
       "value": null,
@@ -95,7 +95,7 @@
     },
     {
       "ticker": "TAN",
-      "name": "Invesco Solar Etf",
+      "name": "Invesco Solar ETF",
       "account": "",
       "category": "Idea",
       "value": null,

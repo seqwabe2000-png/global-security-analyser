@@ -34,3 +34,19 @@ ideas = ["MP", "ONDS", "POET", "SNPS", "WDC", "GDX", "AFT.JO", "LAB.JO", "RBX.JO
 wl = pd.DataFrame({"ticker": ideas, "name": [pf.lookup_name(t, inst) for t in ideas], "category": "Idea"})
 pf.save_portfolio("watchlist", "Ideas", pf.normalise_holdings(wl), "Names from the older weights sheet not currently held")
 print("seeded model + watchlist")
+
+
+# --- The broker watchlist exports in data/seed/watchlists -> one saved watchlist each
+sys.path.insert(0, os.path.join(BASE, "scripts"))
+from build_global_universe import WATCHLIST_SEED_DIR, _yahoo_from_refinitiv, WATCHLIST_NAME_OVERRIDE  # noqa: E402
+
+for f in sorted(os.listdir(WATCHLIST_SEED_DIR)):
+    if not f.endswith(".csv"):
+        continue
+    raw = pd.read_csv(os.path.join(WATCHLIST_SEED_DIR, f))
+    name = os.path.splitext(f)[0]
+    t = [_yahoo_from_refinitiv(s) for s in raw["Symbol"]]
+    wl = pd.DataFrame({"ticker": t, "name": [WATCHLIST_NAME_OVERRIDE.get(x, n) for x, n in zip(t, raw["Name"])],
+                       "category": name.replace("_", " ")}).drop_duplicates("ticker")
+    pf.save_portfolio("watchlist", name, pf.normalise_holdings(wl), f"Imported from broker watchlist export ({f})")
+    print(f"watchlist {name}: {len(wl)} tickers")

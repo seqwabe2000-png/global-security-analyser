@@ -102,7 +102,9 @@ VaR confidence & horizon, risk-free rates, benchmarks (S&P 500 + JSE Top 40 by d
 24. **Constituent Analysis** -- one holding: the Distribution-of-Returns stats, volatility (rolling, cone, ATR%),
     rolling beta/correlation (incl. vs the portfolio), price & drawdown. Several holdings: comparison table,
     performance, correlation, volatility ranges, betas, and the selection's risk as its own mini-portfolio.
-25. **Risk Formulas** -- every formula used, in LaTeX, with notes on data handling.
+25. **Risk Formulas & Glossary** -- searchable A–Z of every acronym (MCTR, CTR, ERC, CVaR, TE, IR ...), each with what it
+    is, the formula and how to read it; plus notation and a worked two-asset example. The same explanations (`src/glossary.py`)
+    appear in the 📖 expander under every chart and in the ⓘ hover on every metric and table header.
 
 Engine: `src/portfolio.py` (pure pandas/numpy/scipy, unit-testable); UI helpers: `src/portfolio_ui.py`.
 JSE cents/rands unit glitches on Yahoo are auto-corrected (the cause of the 7,094% STX40 volatility in the old
@@ -113,6 +115,23 @@ average correlation 0.2819, matching the workbook exactly.
 python3 scripts/seed_portfolios.py        # (re)create the sample live portfolio, TFSA model and Ideas watchlist
 python3 scripts/smoke_test_portfolio.py   # offline test of pages 20-25 with synthetic prices
 ```
+
+### ETFs, indices & your watchlists; index membership
+- **New asset classes `ETF` and `Index`**, loaded from your broker watchlist exports in `data/seed/watchlists/*.csv`
+  (US Sectors, US Industries ETFs, US Equity Style ETFs, Country ETFs, Tech/AI/Energy/Health themes, Volatility
+  indices). Refinitiv-style symbols are converted to Yahoo (`QQQ.O`→`QQQ`, `.VXN`→`^VXN`, `.V2TX`→`V2TX.DE`,
+  `.SKEWX`→`^SKEW`; MSCI Portugal/Egypt indices → PGAL / EGPT ETFs). Each file's name becomes the
+  Sector/Category. To add another list: drop the export in that folder and run
+  `python3 scripts/build_global_universe.py --no-live` (and `scripts/seed_portfolios.py` to refresh the saved
+  watchlists). `python3 scripts/test_watchlist_tickers.py` (needs internet) lists any symbol Yahoo doesn't know.
+- The same six lists are saved as **watchlists** for the Watchlist / Modelling / Constituent pages.
+- **Index membership**: `instruments.csv` has an `indices` column (S&P 500, S&P 400 (MidCap), Nasdaq 100,
+  Dow Jones 30, plus anything in `data/seed/index_members/`). Every page's universe picker has an
+  **Index membership** filter, the Screener shows the column, the Watchlist page can add every member of an index,
+  and Constituent Analysis can limit its search to an index.
+- **Russell 2000**: run `python3 scripts/fetch_index_members.py` on a machine with internet (downloads the iShares
+  IWM holdings file into `data/seed/index_members/Russell 2000.csv`; `... "Russell 1000"` also works), then rebuild
+  the universe -- members get tagged and the ~1,700 small caps not already listed are added.
 
 ## Scope: what's covered
 

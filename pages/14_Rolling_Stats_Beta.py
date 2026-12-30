@@ -58,6 +58,8 @@ def _default_benchmarks(row) -> dict:
         return {"US Dollar Index": "DX-Y.NYB"}
     if ac == "Bond/Rate":
         return {"US Aggregate Bonds (AGG)": "AGG", "10Y Treasury Yield": "^TNX"}
+    if ac in ("ETF", "Index"):
+        return {"S&P 500": "^GSPC", "MSCI ACWI (ACWI)": "ACWI"} if row["yf_ticker"] != "^GSPC" else {"MSCI ACWI (ACWI)": "ACWI"}
     if ac == "Mutual Fund":
         return {"S&P 500": "^GSPC"}
     return {}

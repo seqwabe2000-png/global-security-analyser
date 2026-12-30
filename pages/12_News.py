@@ -62,6 +62,8 @@ news_query_context = {
     "Currency": "forex currency market",
     "Bond/Rate": "bond market rates",
     "Mutual Fund": "mutual fund",
+    "ETF": "ETF",
+    "Index": "index",
 }.get(row["asset_class"], "")
 
 

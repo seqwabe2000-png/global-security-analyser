@@ -1,0 +1,561 @@
+{
+  "name": "Tech_AI_Energy_Health_Future_Themes",
+  "kind": "watchlist",
+  "saved_at": "2026-09-29T07:27:30",
+  "notes": "Imported from broker watchlist export (Tech_AI_Energy_Health_Future_Themes.csv)",
+  "meta": {},
+  "holdings": [
+    {
+      "ticker": "COPX",
+      "name": "Global X Copper Miners ETF",
+      "account": "",
+      "category": "Tech AI Energy Health Future Themes",
+      "value": null,
+      "weight": null
+    },
+    {
+      "ticker": "DRAM",
+      "name": "Roundhill Memory ETF",
+      "account": "",
+      "category": "Tech AI Energy Health Future Themes",
+      "value": null,
+      "weight": null
+    },
+    {
+      "ticker": "YOLO",
+      "name": "AdvisorShares Pure Cannabis ETF",
+      "account": "",
+      "category": "Tech AI Energy Health Future Themes",
+      "value": null,
+      "weight": null
+    },
+    {
+      "ticker": "EMET",
+      "name": "VanEck Copper and Electrification Metals ETF",
+      "account": "",
+      "category": "Tech AI Energy Health Future Themes",
+      "value": null,
+      "weight": null
+    },
+    {
+      "ticker": "SPCX",
+      "name": "Space Exploration Technologies Corp",
+      "account": "",
+      "category": "Tech AI Energy Health Future Themes",
+      "value": null,
+      "weight": null
+    },
+    {
+      "ticker": "TXN",
+      "name": "Texas Instruments Incorporated",
+      "account": "",
+      "category": "Tech AI Energy Health Future Themes",
+      "value": null,
+      "weight": null
+    },
+    {
+      "ticker": "RKLB",
+      "name": "Rocket Lab Corp",
+      "account": "",
+      "category": "Tech AI Energy Health Future Themes",
+      "value": null,
+      "weight": null
+    },
+    {
+      "ticker": "000660.KS",
+      "name": "SK Hynix Inc",
+      "account": "",
+      "category": "Tech AI Energy Health Future Themes",
+      "value": null,
+      "weight": null
+    },
+    {
+      "ticker": "005930.KS",
+      "name": "Samsung Electronics Co Ltd",
+      "account": "",
+      "category": "Tech AI Energy Health Future Themes",
+      "value": null,
+      "weight": null
+    },
+    {
+      "ticker": "GRID",
+      "name": "First Trust NASDAQ\u00ae Clean Edge\u00ae Smart Grid Infrastructure Index Fund",
+      "account": "",
+      "category": "Tech AI Energy Health Future Themes",
+      "value": null,
+      "weight": null
+    },
+    {
+      "ticker": "RKNG",
+      "name": "Defiance Retail Kings ETF",
+      "account": "",
+      "category": "Tech AI Energy Health Future Themes",
+      "value": null,
+      "weight": null
+    },
+    {
+      "ticker": "IBB",
+      "name": "iShares Biotechnology ETF",
+      "account": "",
+      "category": "Tech AI Energy Health Future Themes",
+      "value": null,
+      "weight": null
+    },
+    {
+      "ticker": "LIT",
+      "name": "Global X Lithium & Battery Tech ETF",
+      "account": "",
+      "category": "Tech AI Energy Health Future Themes",
+      "value": null,
+      "weight": null
+    },
+    {
+      "ticker": "GNOM",
+      "name": "Global X Genomics & Biotechnology ETF",
+      "account": "",
+      "category": "Tech AI Energy Health Future Themes",
+      "value": null,
+      "weight": null
+    },
+    {
+      "ticker": "GDXJ",
+      "name": "VanEck Junior Gold Miners ETF",
+      "account": "",
+      "category": "Tech AI Energy Health Future Themes",
+      "value": null,
+      "weight": null
+    },
+    {
+      "ticker": "GDX",
+      "name": "VanEck Gold Miners ETF",
+      "account": "",
+      "category": "Tech AI Energy Health Future Themes",
+      "value": null,
+      "weight": null
+    },
+    {
+      "ticker": "AGMI",
+      "name": "Themes Silver Miners ETF",
+      "account": "",
+      "category": "Tech AI Energy Health Future Themes",
+      "value": null,
+      "weight": null
+    },
+    {
+      "ticker": "URNM",
+      "name": "Sprott Uranium Miners ETF",
+      "account": "",
+      "category": "Tech AI Energy Health Future Themes",
+      "value": null,
+      "weight": null
+    },
+    {
+      "ticker": "GII",
+      "name": "State Street\u00ae SPDR\u00ae S&P\u00ae Global Infrastructure ETF",
+      "account": "",
+      "category": "Tech AI Energy Health Future Themes",
+      "value": null,
+      "weight": null
+    },
+    {
+      "ticker": "XLK",
+      "name": "State Street\u00ae Technology Select Sector SPDR\u00ae ETF",
+      "account": "",
+      "category": "Tech AI Energy Health Future Themes",
+      "value": null,
+      "weight": null
+    },
+    {
+      "ticker": "ISRG",
+      "name": "Intuitive Surgical Inc",
+      "account": "",
+      "category": "Tech AI Energy Health Future Themes",
+      "value": null,
+      "weight": null
+    },
+    {
+      "ticker": "AMGN",
+      "name": "Amgen Inc",
+      "account": "",
+      "category": "Tech AI Energy Health Future Themes",
+      "value": null,
+      "weight": null
+    },
+    {
+      "ticker": "LLY",
+      "name": "Eli Lilly and Company",
+      "account": "",
+      "category": "Tech AI Energy Health Future Themes",
+      "value": null,
+      "weight": null
+    },
+    {
+      "ticker": "NVO",
+      "name": "Novo Nordisk A/S",
+      "account": "",
+      "category": "Tech AI Energy Health Future Themes",
+      "value": null,
+      "weight": null
+    },
+    {
+      "ticker": "FDIG",
+      "name": "Fidelity Crypto Industry and Digital Payments ETF",
+      "account": "",
+      "category": "Tech AI Energy Health Future Themes",
+      "value": null,
+      "weight": null
+    },
+    {
+      "ticker": "FCLD",
+      "name": "Fidelity Cloud Computing ETF",
+      "account": "",
+      "category": "Tech AI Energy Health Future Themes",
+      "value": null,
+      "weight": null
+    },
+    {
+      "ticker": "ARKF",
+      "name": "ARK Blockchain & Fintech Innovation ETF",
+      "account": "",
+      "category": "Tech AI Energy Health Future Themes",
+      "value": null,
+      "weight": null
+    },
+    {
+      "ticker": "ARKW",
+      "name": "ARK Next Generation Internet ETF",
+      "account": "",
+      "category": "Tech AI Energy Health Future Themes",
+      "value": null,
+      "weight": null
+    },
+    {
+      "ticker": "ARKK",
+      "name": "ARK Innovation ETF",
+      "account": "",
+      "category": "Tech AI Energy Health Future Themes",
+      "value": null,
+      "weight": null
+    },
+    {
+      "ticker": "NLR",
+      "name": "VanEck Uranium and Nuclear ETF",
+      "account": "",
+      "category": "Tech AI Energy Health Future Themes",
+      "value": null,
+      "weight": null
+    },
+    {
+      "ticker": "DTCR",
+      "name": "Global X Data Center & Digital Infrastructure ETF",
+      "account": "",
+      "category": "Tech AI Energy Health Future Themes",
+      "value": null,
+      "weight": null
+    },
+    {
+      "ticker": "SHLD",
+      "name": "Global X Defense Tech ETF",
+      "account": "",
+      "category": "Tech AI Energy Health Future Themes",
+      "value": null,
+      "weight": null
+    },
+    {
+      "ticker": "RNRG",
+      "name": "Global X Renewable Energy Producers ETF",
+      "account": "",
+      "category": "Tech AI Energy Health Future Themes",
+      "value": null,
+      "weight": null
+    },
+    {
+      "ticker": "MLPD",
+      "name": "Global X MLP & Energy Infrastructure Covered Call ETF",
+      "account": "",
+      "category": "Tech AI Energy Health Future Themes",
+      "value": null,
+      "weight": null
+    },
+    {
+      "ticker": "BUG",
+      "name": "Global X Cybersecurity ETF",
+      "account": "",
+      "category": "Tech AI Energy Health Future Themes",
+      "value": null,
+      "weight": null
+    },
+    {
+      "ticker": "EFRA",
+      "name": "iShares Environmental Infrastructure and Industrials ETF",
+      "account": "",
+      "category": "Tech AI Energy Health Future Themes",
+      "value": null,
+      "weight": null
+    },
+    {
+      "ticker": "ICLN",
+      "name": "iShares Global Clean Energy ETF",
+      "account": "",
+      "category": "Tech AI Energy Health Future Themes",
+      "value": null,
+      "weight": null
+    },
+    {
+      "ticker": "IGV",
+      "name": "iShares Expanded Tech-Software Sector ETF",
+      "account": "",
+      "category": "Tech AI Energy Health Future Themes",
+      "value": null,
+      "weight": null
+    },
+    {
+      "ticker": "UPGR",
+      "name": "Xtrackers US Green Infrastructure Select Equity ETF",
+      "account": "",
+      "category": "Tech AI Energy Health Future Themes",
+      "value": null,
+      "weight": null
+    },
+    {
+      "ticker": "^SOX",
+      "name": "Philadelphia Semiconductor Index",
+      "account": "",
+      "category": "Tech AI Energy Health Future Themes",
+      "value": null,
+      "weight": null
+    },
+    {
+      "ticker": "WAR",
+      "name": "U.S. Global Technology and Aerospace & Defense ETF",
+      "account": "",
+      "category": "Tech AI Energy Health Future Themes",
+      "value": null,
+      "weight": null
+    },
+    {
+      "ticker": "ONLN",
+      "name": "ProShares Online Retail ETF",
+      "account": "",
+      "category": "Tech AI Energy Health Future Themes",
+      "value": null,
+      "weight": null
+    },
+    {
+      "ticker": "PIO",
+      "name": "Invesco Global Water ETF",
+      "account": "",
+      "category": "Tech AI Energy Health Future Themes",
+      "value": null,
+      "weight": null
+    },
+    {
+      "ticker": "PSCU",
+      "name": "Invesco S&P SmallCap Utilities & Communication Services ETF",
+      "account": "",
+      "category": "Tech AI Energy Health Future Themes",
+      "value": null,
+      "weight": null
+    },
+    {
+      "ticker": "TAN",
+      "name": "Invesco Solar ETF",
+      "account": "",
+      "category": "Tech AI Energy Health Future Themes",
+      "value": null,
+      "weight": null
+    },
+    {
+      "ticker": "SHWDY",
+      "name": "Resonac Holdings Corp DRC",
+      "account": "",
+      "category": "Tech AI Energy Health Future Themes",
+      "value": null,
+      "weight": null
+    },
+    {
+      "ticker": "MP",
+      "name": "MP Materials Corp",
+      "account": "",
+      "category": "Tech AI Energy Health Future Themes",
+      "value": null,
+      "weight": null
+    },
+    {
+      "ticker": "ONDS",
+      "name": "Ondas Holdings Inc",
+      "account": "",
+      "category": "Tech AI Energy Health Future Themes",
+      "value": null,
+      "weight": null
+    },
+    {
+      "ticker": "TSLA",
+      "name": "Tesla Inc",
+      "account": "",
+      "category": "Tech AI Energy Health Future Themes",
+      "value": null,
+      "weight": null
+    },
+    {
+      "ticker": "AAPL",
+      "name": "Apple Inc",
+      "account": "",
+      "category": "Tech AI Energy Health Future Themes",
+      "value": null,
+      "weight": null
+    },
+    {
+      "ticker": "ASML",
+      "name": "ASML Holding NV ADR",
+      "account": "",
+      "category": "Tech AI Energy Health Future Themes",
+      "value": null,
+      "weight": null
+    },
+    {
+      "ticker": "AMD",
+      "name": "Advanced Micro Devices Inc",
+      "account": "",
+      "category": "Tech AI Energy Health Future Themes",
+      "value": null,
+      "weight": null
+    },
+    {
+      "ticker": "IBM",
+      "name": "International Business Machines",
+      "account": "",
+      "category": "Tech AI Energy Health Future Themes",
+      "value": null,
+      "weight": null
+    },
+    {
+      "ticker": "TSM",
+      "name": "Taiwan Semiconductor Manufacturing",
+      "account": "",
+      "category": "Tech AI Energy Health Future Themes",
+      "value": null,
+      "weight": null
+    },
+    {
+      "ticker": "MSFT",
+      "name": "Microsoft Corporation",
+      "account": "",
+      "category": "Tech AI Energy Health Future Themes",
+      "value": null,
+      "weight": null
+    },
+    {
+      "ticker": "GOOGL",
+      "name": "Alphabet Inc Class A",
+      "account": "",
+      "category": "Tech AI Energy Health Future Themes",
+      "value": null,
+      "weight": null
+    },
+    {
+      "ticker": "META",
+      "name": "Meta Platforms Inc",
+      "account": "",
+      "category": "Tech AI Energy Health Future Themes",
+      "value": null,
+      "weight": null
+    },
+    {
+      "ticker": "NVDA",
+      "name": "NVIDIA Corporation",
+      "account": "",
+      "category": "Tech AI Energy Health Future Themes",
+      "value": null,
+      "weight": null
+    },
+    {
+      "ticker": "ORCL",
+      "name": "Oracle Corporation",
+      "account": "",
+      "category": "Tech AI Energy Health Future Themes",
+      "value": null,
+      "weight": null
+    },
+    {
+      "ticker": "INTC",
+      "name": "Intel Corporation",
+      "account": "",
+      "category": "Tech AI Energy Health Future Themes",
+      "value": null,
+      "weight": null
+    },
+    {
+      "ticker": "PLTR",
+      "name": "Palantir Technologies\u00a0Inc",
+      "account": "",
+      "category": "Tech AI Energy Health Future Themes",
+      "value": null,
+      "weight": null
+    },
+    {
+      "ticker": "AMZN",
+      "name": "Amazon.com Inc",
+      "account": "",
+      "category": "Tech AI Energy Health Future Themes",
+      "value": null,
+      "weight": null
+    },
+    {
+      "ticker": "CRWV",
+      "name": "CoreWeave Inc",
+      "account": "",
+      "category": "Tech AI Energy Health Future Themes",
+      "value": null,
+      "weight": null
+    },
+    {
+      "ticker": "SNOW",
+      "name": "Snowflake\u00a0Inc",
+      "account": "",
+      "category": "Tech AI Energy Health Future Themes",
+      "value": null,
+      "weight": null
+    },
+    {
+      "ticker": "NFLX",
+      "name": "Netflix Inc",
+      "account": "",
+      "category": "Tech AI Energy Health Future Themes",
+      "value": null,
+      "weight": null
+    },
+    {
+      "ticker": "AVGO",
+      "name": "Broadcom Inc",
+      "account": "",
+      "category": "Tech AI Energy Health Future Themes",
+      "value": null,
+      "weight": null
+    },
+    {
+      "ticker": "SNDK",
+      "name": "SanDisk Corporation",
+      "account": "",
+      "category": "Tech AI Energy Health Future Themes",
+      "value": null,
+      "weight": null
+    },
+    {
+      "ticker": "MU",
+      "name": "Micron Technology Inc",
+      "account": "",
+      "category": "Tech AI Energy Health Future Themes",
+      "value": null,
+      "weight": null
+    },
+    {
+      "ticker": "SKHY",
+      "name": "SK hynix Inc",
+      "account": "",
+      "category": "Tech AI Energy Health Future Themes",
+      "value": null,
+      "weight": null
+    }
+  ]
+}

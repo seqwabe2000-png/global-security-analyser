@@ -1,0 +1,121 @@
+{
+  "name": "US_Sectors",
+  "kind": "watchlist",
+  "saved_at": "2026-09-29T07:27:30",
+  "notes": "Imported from broker watchlist export (US_Sectors.csv)",
+  "meta": {},
+  "holdings": [
+    {
+      "ticker": "QQQ",
+      "name": "Invesco QQQ Trust",
+      "account": "",
+      "category": "US Sectors",
+      "value": null,
+      "weight": null
+    },
+    {
+      "ticker": "XLU",
+      "name": "State Street\u00ae Utilities Select Sector SPDR\u00ae ETF",
+      "account": "",
+      "category": "US Sectors",
+      "value": null,
+      "weight": null
+    },
+    {
+      "ticker": "XLP",
+      "name": "State Street\u00ae Consumer Staples Select Sector SPDR\u00ae ETF",
+      "account": "",
+      "category": "US Sectors",
+      "value": null,
+      "weight": null
+    },
+    {
+      "ticker": "XLV",
+      "name": "State Street\u00ae Health Care Select Sector SPDR\u00ae ETF",
+      "account": "",
+      "category": "US Sectors",
+      "value": null,
+      "weight": null
+    },
+    {
+      "ticker": "XLRE",
+      "name": "State Street Real Estate Select Sector SPDR ETF",
+      "account": "",
+      "category": "US Sectors",
+      "value": null,
+      "weight": null
+    },
+    {
+      "ticker": "SPY",
+      "name": "SPDR\u00ae S&P 500\u00ae ETF Trust",
+      "account": "",
+      "category": "US Sectors",
+      "value": null,
+      "weight": null
+    },
+    {
+      "ticker": "XLK",
+      "name": "State Street\u00ae Technology Select Sector SPDR\u00ae ETF",
+      "account": "",
+      "category": "US Sectors",
+      "value": null,
+      "weight": null
+    },
+    {
+      "ticker": "XLI",
+      "name": "State Street\u00ae Industrial Select Sector SPDR\u00ae ETF",
+      "account": "",
+      "category": "US Sectors",
+      "value": null,
+      "weight": null
+    },
+    {
+      "ticker": "XLC",
+      "name": "State Street\u00ae Communication Services Select Sector SPDR\u00ae ETF",
+      "account": "",
+      "category": "US Sectors",
+      "value": null,
+      "weight": null
+    },
+    {
+      "ticker": "XLF",
+      "name": "State Street\u00ae Financial Select Sector SPDR\u00ae ETF",
+      "account": "",
+      "category": "US Sectors",
+      "value": null,
+      "weight": null
+    },
+    {
+      "ticker": "XLB",
+      "name": "State Street\u00ae Materials Select Sector SPDR\u00ae ETF",
+      "account": "",
+      "category": "US Sectors",
+      "value": null,
+      "weight": null
+    },
+    {
+      "ticker": "XLY",
+      "name": "State Street\u00ae Consumer Discretionary Select Sector SPDR\u00ae ETF",
+      "account": "",
+      "category": "US Sectors",
+      "value": null,
+      "weight": null
+    },
+    {
+      "ticker": "XTL",
+      "name": "State Street\u00ae SPDR\u00ae S&P\u00ae Telecom ETF",
+      "account": "",
+      "category": "US Sectors",
+      "value": null,
+      "weight": null
+    },
+    {
+      "ticker": "XLE",
+      "name": "State Street\u00ae Energy Select Sector SPDR\u00ae ETF",
+      "account": "",
+      "category": "US Sectors",
+      "value": null,
+      "weight": null
+    }
+  ]
+}

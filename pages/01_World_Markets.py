@@ -21,7 +21,7 @@ instruments = uni.load_instruments()
 # --------------------------------------------------------------------------
 # Asset-class tiles
 # --------------------------------------------------------------------------
-tile_cols = st.columns(6)
+tile_cols = st.columns(4) + st.columns(4)
 counts = instruments.groupby("asset_class").size()
 tiles = [
     ("🏛️ Equities", "Equity", "10 countries"),
@@ -30,6 +30,8 @@ tiles = [
     ("💱 Currencies", "Currency", "Major + EM FX"),
     ("📜 Bonds & Rates", "Bond/Rate", "US Treasury curve + ETFs"),
     ("🏦 Mutual Funds", "Mutual Fund", "Top-rated US funds"),
+    ("🧺 ETFs", "ETF", "Sector, style, industry, theme & country"),
+    ("🌡️ Indices", "Index", "Volatility, correlation & sector indices"),
 ]
 for col, (label, ac, sub) in zip(tile_cols, tiles):
     n = int(counts.get(ac, 0))

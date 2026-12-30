@@ -99,6 +99,31 @@ with mock.patch("src.data.get_history_bulk", side_effect=fake_bulk), \
     except Exception as e:
         results.append(("Constituent interactions", "ERROR", f"{e}\n{traceback.format_exc(limit=4)}"))
 
+    try:
+        at = new("23_Watchlist.py"); at.run()
+        for wl in at.selectbox(key="pf_wl_pick").options:
+            at.selectbox(key="pf_wl_pick").set_value(wl).run()
+            check(at, f"Watchlist: {wl}", results)
+        at.multiselect(key="wl_idx").set_value(["Dow Jones 30"]).run()
+        at.text_input(key="wl_target").input("_smoke_dow30").run()
+        [b for b in at.button if b.label == "Add to watchlist"][0].click().run()
+        check(at, "Watchlist: add Dow 30 members", results)
+    except Exception as e:
+        results.append(("Watchlist interactions", "ERROR", f"{e}\n{traceback.format_exc(limit=4)}"))
+    finally:
+        from src import portfolio as _pf
+        _pf.delete_portfolio("watchlist", "_smoke_dow30")
+
+    try:
+        at = AppTest.from_file(os.path.join(BASE, "pages", "03_Screener.py"), default_timeout=120)
+        at.session_state["authenticated"] = True; at.session_state["username"] = "t"; at.run()
+        idx_ms = [m for m in at.multiselect if m.label == "Index membership"]
+        if idx_ms:
+            at.multiselect(key="scr_ac").set_value(["Equity"]).run() if any(m.key == "scr_ac" for m in at.multiselect) else None
+        check(at, "Screener with index column", results)
+    except Exception as e:
+        results.append(("Screener", "ERROR", f"{e}\n{traceback.format_exc(limit=4)}"))
+
 n_fail = 0
 for name, status, detail in results:
     n_fail += status != "OK"

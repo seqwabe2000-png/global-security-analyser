@@ -1,0 +1,217 @@
+{
+  "name": "US_Equity_Style_ETFs",
+  "kind": "watchlist",
+  "saved_at": "2026-09-29T07:27:30",
+  "notes": "Imported from broker watchlist export (US_Equity_Style_ETFs.csv)",
+  "meta": {},
+  "holdings": [
+    {
+      "ticker": "QQQ",
+      "name": "Invesco QQQ Trust",
+      "account": "",
+      "category": "US Equity Style ETFs",
+      "value": null,
+      "weight": null
+    },
+    {
+      "ticker": "SPY",
+      "name": "SPDR\u00ae S&P 500\u00ae ETF Trust",
+      "account": "",
+      "category": "US Equity Style ETFs",
+      "value": null,
+      "weight": null
+    },
+    {
+      "ticker": "RSP",
+      "name": "Invesco S&P 500\u00ae Equal Weight ETF",
+      "account": "",
+      "category": "US Equity Style ETFs",
+      "value": null,
+      "weight": null
+    },
+    {
+      "ticker": "IWV",
+      "name": "iShares Russell 3000 ETF",
+      "account": "",
+      "category": "US Equity Style ETFs",
+      "value": null,
+      "weight": null
+    },
+    {
+      "ticker": "OEF",
+      "name": "iShares S&P 100 ETF",
+      "account": "",
+      "category": "US Equity Style ETFs",
+      "value": null,
+      "weight": null
+    },
+    {
+      "ticker": "IJH",
+      "name": "iShares Core S&P Mid-Cap ETF",
+      "account": "",
+      "category": "US Equity Style ETFs",
+      "value": null,
+      "weight": null
+    },
+    {
+      "ticker": "IJR",
+      "name": "iShares Core S&P Small-Cap ETF",
+      "account": "",
+      "category": "US Equity Style ETFs",
+      "value": null,
+      "weight": null
+    },
+    {
+      "ticker": "IWC",
+      "name": "iShares Micro-Cap ETF",
+      "account": "",
+      "category": "US Equity Style ETFs",
+      "value": null,
+      "weight": null
+    },
+    {
+      "ticker": "PFM",
+      "name": "Invesco Dividend Achievers\u2122 ETF",
+      "account": "",
+      "category": "US Equity Style ETFs",
+      "value": null,
+      "weight": null
+    },
+    {
+      "ticker": "PEY",
+      "name": "Invesco High Yield Equity Dividend Achievers\u2122 ETF",
+      "account": "",
+      "category": "US Equity Style ETFs",
+      "value": null,
+      "weight": null
+    },
+    {
+      "ticker": "VUG",
+      "name": "Vanguard Morningstar Growth ETF",
+      "account": "",
+      "category": "US Equity Style ETFs",
+      "value": null,
+      "weight": null
+    },
+    {
+      "ticker": "IJT",
+      "name": "iShares S&P Small-Cap 600 Growth ETF",
+      "account": "",
+      "category": "US Equity Style ETFs",
+      "value": null,
+      "weight": null
+    },
+    {
+      "ticker": "IWP",
+      "name": "iShares Russell Mid-Cap Growth ETF",
+      "account": "",
+      "category": "US Equity Style ETFs",
+      "value": null,
+      "weight": null
+    },
+    {
+      "ticker": "IJK",
+      "name": "iShares S&P Mid-Cap 400 Growth ETF",
+      "account": "",
+      "category": "US Equity Style ETFs",
+      "value": null,
+      "weight": null
+    },
+    {
+      "ticker": "IVW",
+      "name": "iShares S&P 500 Growth ETF",
+      "account": "",
+      "category": "US Equity Style ETFs",
+      "value": null,
+      "weight": null
+    },
+    {
+      "ticker": "IWO",
+      "name": "iShares Russell 2000 Growth ETF",
+      "account": "",
+      "category": "US Equity Style ETFs",
+      "value": null,
+      "weight": null
+    },
+    {
+      "ticker": "IWF",
+      "name": "iShares Russell 1000 Growth ETF",
+      "account": "",
+      "category": "US Equity Style ETFs",
+      "value": null,
+      "weight": null
+    },
+    {
+      "ticker": "VTV",
+      "name": "Vanguard Morningstar Value ETF",
+      "account": "",
+      "category": "US Equity Style ETFs",
+      "value": null,
+      "weight": null
+    },
+    {
+      "ticker": "IJS",
+      "name": "iShares S&P Small-Cap 600 Value ETF",
+      "account": "",
+      "category": "US Equity Style ETFs",
+      "value": null,
+      "weight": null
+    },
+    {
+      "ticker": "IWS",
+      "name": "iShares Russell Mid-Cap Value ETF",
+      "account": "",
+      "category": "US Equity Style ETFs",
+      "value": null,
+      "weight": null
+    },
+    {
+      "ticker": "PWV",
+      "name": "Invesco Large Cap Value ETF",
+      "account": "",
+      "category": "US Equity Style ETFs",
+      "value": null,
+      "weight": null
+    },
+    {
+      "ticker": "IJJ",
+      "name": "iShares S&P Mid-Cap 400 Value ETF",
+      "account": "",
+      "category": "US Equity Style ETFs",
+      "value": null,
+      "weight": null
+    },
+    {
+      "ticker": "IVE",
+      "name": "iShares S&P 500 Value ETF",
+      "account": "",
+      "category": "US Equity Style ETFs",
+      "value": null,
+      "weight": null
+    },
+    {
+      "ticker": "IWN",
+      "name": "iShares Russell 2000 Value ETF",
+      "account": "",
+      "category": "US Equity Style ETFs",
+      "value": null,
+      "weight": null
+    },
+    {
+      "ticker": "IWD",
+      "name": "iShares Russell 1000 Value ETF",
+      "account": "",
+      "category": "US Equity Style ETFs",
+      "value": null,
+      "weight": null
+    },
+    {
+      "ticker": "IWM",
+      "name": "iShares Russell 2000 ETF",
+      "account": "",
+      "category": "US Equity Style ETFs",
+      "value": null,
+      "weight": null
+    }
+  ]
+}

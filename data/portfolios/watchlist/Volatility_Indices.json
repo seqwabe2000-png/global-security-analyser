@@ -1,0 +1,105 @@
+{
+  "name": "Volatility_Indices",
+  "kind": "watchlist",
+  "saved_at": "2026-09-29T07:27:30",
+  "notes": "Imported from broker watchlist export (Volatility_Indices.csv)",
+  "meta": {},
+  "holdings": [
+    {
+      "ticker": "^VXN",
+      "name": "CBOE NASDAQ 100 Volatility",
+      "account": "",
+      "category": "Volatility Indices",
+      "value": null,
+      "weight": null
+    },
+    {
+      "ticker": "^VIX",
+      "name": "CBOE Volatility Index",
+      "account": "",
+      "category": "Volatility Indices",
+      "value": null,
+      "weight": null
+    },
+    {
+      "ticker": "^MOVE",
+      "name": "ICE BofAML MOVE",
+      "account": "",
+      "category": "Volatility Indices",
+      "value": null,
+      "weight": null
+    },
+    {
+      "ticker": "V2TX.DE",
+      "name": "STOXX 50 Volatility VSTOXX EUR",
+      "account": "",
+      "category": "Volatility Indices",
+      "value": null,
+      "weight": null
+    },
+    {
+      "ticker": "^VXEEM",
+      "name": "CBOE Emerging Markets Etf Volitlity",
+      "account": "",
+      "category": "Volatility Indices",
+      "value": null,
+      "weight": null
+    },
+    {
+      "ticker": "^OVX",
+      "name": "CBOE Crude Oil Volatility",
+      "account": "",
+      "category": "Volatility Indices",
+      "value": null,
+      "weight": null
+    },
+    {
+      "ticker": "^GVZ",
+      "name": "CBOE Gold Volatitity",
+      "account": "",
+      "category": "Volatility Indices",
+      "value": null,
+      "weight": null
+    },
+    {
+      "ticker": "^EVZ",
+      "name": "CBOE Euro Currency Volatility",
+      "account": "",
+      "category": "Volatility Indices",
+      "value": null,
+      "weight": null
+    },
+    {
+      "ticker": "^COR3M",
+      "name": "Implied Correlation",
+      "account": "",
+      "category": "Volatility Indices",
+      "value": null,
+      "weight": null
+    },
+    {
+      "ticker": "^COR6M",
+      "name": "CBOE 6-Month Implied Correlation",
+      "account": "",
+      "category": "Volatility Indices",
+      "value": null,
+      "weight": null
+    },
+    {
+      "ticker": "^COR9M",
+      "name": "CBOE 9-Month Implied Correlation",
+      "account": "",
+      "category": "Volatility Indices",
+      "value": null,
+      "weight": null
+    },
+    {
+      "ticker": "^SKEW",
+      "name": "CBOE SKEW",
+      "account": "",
+      "category": "Volatility Indices",
+      "value": null,
+      "weight": null
+    }
+  ]
+}

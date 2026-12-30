@@ -1,0 +1,409 @@
+{
+  "name": "Country_ETFs",
+  "kind": "watchlist",
+  "saved_at": "2026-09-29T07:27:30",
+  "notes": "Imported from broker watchlist export (Country_ETFs.csv)",
+  "meta": {},
+  "holdings": [
+    {
+      "ticker": "ACWI",
+      "name": "iShares MSCI ACWI ETF",
+      "account": "",
+      "category": "Country ETFs",
+      "value": null,
+      "weight": null
+    },
+    {
+      "ticker": "SPY",
+      "name": "SPDR\u00ae S&P 500\u00ae ETF Trust",
+      "account": "",
+      "category": "Country ETFs",
+      "value": null,
+      "weight": null
+    },
+    {
+      "ticker": "QQQ",
+      "name": "Invesco QQQ Trust",
+      "account": "",
+      "category": "Country ETFs",
+      "value": null,
+      "weight": null
+    },
+    {
+      "ticker": "DIA",
+      "name": "State Street\u00ae SPDR\u00ae Dow Jones Industrial Average\u00ae ETF Trust",
+      "account": "",
+      "category": "Country ETFs",
+      "value": null,
+      "weight": null
+    },
+    {
+      "ticker": "IYT",
+      "name": "iShares Transportation Average ETF",
+      "account": "",
+      "category": "Country ETFs",
+      "value": null,
+      "weight": null
+    },
+    {
+      "ticker": "IDU",
+      "name": "iShares U.S. Utilities ETF",
+      "account": "",
+      "category": "Country ETFs",
+      "value": null,
+      "weight": null
+    },
+    {
+      "ticker": "IWM",
+      "name": "iShares Russell 2000 ETF",
+      "account": "",
+      "category": "Country ETFs",
+      "value": null,
+      "weight": null
+    },
+    {
+      "ticker": "EWC",
+      "name": "iShares MSCI Canada ETF",
+      "account": "",
+      "category": "Country ETFs",
+      "value": null,
+      "weight": null
+    },
+    {
+      "ticker": "EWW",
+      "name": "iShares MSCI Mexico ETF",
+      "account": "",
+      "category": "Country ETFs",
+      "value": null,
+      "weight": null
+    },
+    {
+      "ticker": "ARGT",
+      "name": "Global X MSCI Argentina ETF",
+      "account": "",
+      "category": "Country ETFs",
+      "value": null,
+      "weight": null
+    },
+    {
+      "ticker": "EWZ",
+      "name": "iShares MSCI Brazil ETF",
+      "account": "",
+      "category": "Country ETFs",
+      "value": null,
+      "weight": null
+    },
+    {
+      "ticker": "COLO",
+      "name": "Global X MSCI Colombia ETF",
+      "account": "",
+      "category": "Country ETFs",
+      "value": null,
+      "weight": null
+    },
+    {
+      "ticker": "ECH",
+      "name": "iShares MSCI Chile ETF",
+      "account": "",
+      "category": "Country ETFs",
+      "value": null,
+      "weight": null
+    },
+    {
+      "ticker": "EPU",
+      "name": "iShares MSCI Peru ETF",
+      "account": "",
+      "category": "Country ETFs",
+      "value": null,
+      "weight": null
+    },
+    {
+      "ticker": "EWU",
+      "name": "iShares MSCI United Kingdom ETF",
+      "account": "",
+      "category": "Country ETFs",
+      "value": null,
+      "weight": null
+    },
+    {
+      "ticker": "EIRL",
+      "name": "iShares MSCI Ireland ETF",
+      "account": "",
+      "category": "Country ETFs",
+      "value": null,
+      "weight": null
+    },
+    {
+      "ticker": "EWG",
+      "name": "iShares MSCI Germany ETF",
+      "account": "",
+      "category": "Country ETFs",
+      "value": null,
+      "weight": null
+    },
+    {
+      "ticker": "EWQ",
+      "name": "iShares MSCI France ETF",
+      "account": "",
+      "category": "Country ETFs",
+      "value": null,
+      "weight": null
+    },
+    {
+      "ticker": "EWO",
+      "name": "iShares MSCI Austria ETF",
+      "account": "",
+      "category": "Country ETFs",
+      "value": null,
+      "weight": null
+    },
+    {
+      "ticker": "EWN",
+      "name": "iShares MSCI Netherlands ETF",
+      "account": "",
+      "category": "Country ETFs",
+      "value": null,
+      "weight": null
+    },
+    {
+      "ticker": "EDEN",
+      "name": "iShares MSCI Denmark ETF",
+      "account": "",
+      "category": "Country ETFs",
+      "value": null,
+      "weight": null
+    },
+    {
+      "ticker": "EFNL",
+      "name": "iShares MSCI Finland ETF",
+      "account": "",
+      "category": "Country ETFs",
+      "value": null,
+      "weight": null
+    },
+    {
+      "ticker": "EWK",
+      "name": "iShares MSCI Belgium ETF",
+      "account": "",
+      "category": "Country ETFs",
+      "value": null,
+      "weight": null
+    },
+    {
+      "ticker": "EPOL",
+      "name": "iShares MSCI Poland ETF",
+      "account": "",
+      "category": "Country ETFs",
+      "value": null,
+      "weight": null
+    },
+    {
+      "ticker": "NORW",
+      "name": "Global X MSCI Norway ETF",
+      "account": "",
+      "category": "Country ETFs",
+      "value": null,
+      "weight": null
+    },
+    {
+      "ticker": "EWI",
+      "name": "iShares MSCI Italy ETF",
+      "account": "",
+      "category": "Country ETFs",
+      "value": null,
+      "weight": null
+    },
+    {
+      "ticker": "EWD",
+      "name": "iShares MSCI Sweden ETF",
+      "account": "",
+      "category": "Country ETFs",
+      "value": null,
+      "weight": null
+    },
+    {
+      "ticker": "EWL",
+      "name": "iShares MSCI Switzerland ETF",
+      "account": "",
+      "category": "Country ETFs",
+      "value": null,
+      "weight": null
+    },
+    {
+      "ticker": "EWP",
+      "name": "iShares MSCI Spain ETF",
+      "account": "",
+      "category": "Country ETFs",
+      "value": null,
+      "weight": null
+    },
+    {
+      "ticker": "GREK",
+      "name": "Global X MSCI Greece ETF",
+      "account": "",
+      "category": "Country ETFs",
+      "value": null,
+      "weight": null
+    },
+    {
+      "ticker": "TUR",
+      "name": "iShares MSCI Turkey ETF",
+      "account": "",
+      "category": "Country ETFs",
+      "value": null,
+      "weight": null
+    },
+    {
+      "ticker": "EIS",
+      "name": "iShares MSCI Israel ETF",
+      "account": "",
+      "category": "Country ETFs",
+      "value": null,
+      "weight": null
+    },
+    {
+      "ticker": "EZA",
+      "name": "iShares MSCI South Africa ETF",
+      "account": "",
+      "category": "Country ETFs",
+      "value": null,
+      "weight": null
+    },
+    {
+      "ticker": "EWJ",
+      "name": "iShares MSCI Japan ETF",
+      "account": "",
+      "category": "Country ETFs",
+      "value": null,
+      "weight": null
+    },
+    {
+      "ticker": "FXI",
+      "name": "iShares China Large-Cap ETF",
+      "account": "",
+      "category": "Country ETFs",
+      "value": null,
+      "weight": null
+    },
+    {
+      "ticker": "EWH",
+      "name": "iShares MSCI Hong Kong ETF",
+      "account": "",
+      "category": "Country ETFs",
+      "value": null,
+      "weight": null
+    },
+    {
+      "ticker": "ENZL",
+      "name": "iShares MSCI New Zealand ETF",
+      "account": "",
+      "category": "Country ETFs",
+      "value": null,
+      "weight": null
+    },
+    {
+      "ticker": "EWS",
+      "name": "iShares MSCI Singapore ETF",
+      "account": "",
+      "category": "Country ETFs",
+      "value": null,
+      "weight": null
+    },
+    {
+      "ticker": "INDY",
+      "name": "iShares India 50 ETF",
+      "account": "",
+      "category": "Country ETFs",
+      "value": null,
+      "weight": null
+    },
+    {
+      "ticker": "EWY",
+      "name": "iShares MSCI South Korea ETF",
+      "account": "",
+      "category": "Country ETFs",
+      "value": null,
+      "weight": null
+    },
+    {
+      "ticker": "EWA",
+      "name": "iShares MSCI Australia ETF",
+      "account": "",
+      "category": "Country ETFs",
+      "value": null,
+      "weight": null
+    },
+    {
+      "ticker": "EWM",
+      "name": "iShares MSCI Malaysia ETF",
+      "account": "",
+      "category": "Country ETFs",
+      "value": null,
+      "weight": null
+    },
+    {
+      "ticker": "THD",
+      "name": "iShares MSCI Thailand ETF",
+      "account": "",
+      "category": "Country ETFs",
+      "value": null,
+      "weight": null
+    },
+    {
+      "ticker": "IDX",
+      "name": "VanEck Indonesia Index ETF",
+      "account": "",
+      "category": "Country ETFs",
+      "value": null,
+      "weight": null
+    },
+    {
+      "ticker": "EWT",
+      "name": "iShares MSCI Taiwan ETF",
+      "account": "",
+      "category": "Country ETFs",
+      "value": null,
+      "weight": null
+    },
+    {
+      "ticker": "VNM",
+      "name": "VanEck Vietnam ETF",
+      "account": "",
+      "category": "Country ETFs",
+      "value": null,
+      "weight": null
+    },
+    {
+      "ticker": "EPHE",
+      "name": "iShares MSCI Philippines ETF",
+      "account": "",
+      "category": "Country ETFs",
+      "value": null,
+      "weight": null
+    },
+    {
+      "ticker": "PGAL",
+      "name": "Global X MSCI Portugal ETF (proxy for MSCI Portugal)",
+      "account": "",
+      "category": "Country ETFs",
+      "value": null,
+      "weight": null
+    },
+    {
+      "ticker": "EGPT",
+      "name": "VanEck Egypt Index ETF (proxy for MSCI Egypt)",
+      "account": "",
+      "category": "Country ETFs",
+      "value": null,
+      "weight": null
+    },
+    {
+      "ticker": "AFK",
+      "name": "VanEck Africa Index ETF",
+      "account": "",
+      "category": "Country ETFs",
+      "value": null,
+      "weight": null
+    }
+  ]
+}

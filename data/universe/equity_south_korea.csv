@@ -1,0 +1,3 @@
+asset_class,market,symbol,yf_ticker,name,gics_sector,industry,currency,market_cap_tier,market_cap_usd_bn,indices
+Equity,South Korea,000660,000660.KS,SK Hynix Inc,Tech AI Energy Health Future Themes,Tech AI Energy Health Future Themes,KRW,--,,
+Equity,South Korea,005930,005930.KS,Samsung Electronics Co Ltd,Tech AI Energy Health Future Themes,Tech AI Energy Health Future Themes,KRW,--,,

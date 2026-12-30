@@ -71,8 +71,9 @@ pull_live = st.checkbox(
     help="Fetches 1y of price history for every row shown. Uncheck for large lists to keep it fast.",
 )
 
-display_df = filtered[["symbol", "name", "market", "market_cap_tier", "gics_sector", "industry", "market_cap_usd_bn"]].rename(
+display_df = filtered[["symbol", "name", "market", "market_cap_tier", "gics_sector", "industry", "market_cap_usd_bn", "indices"]].rename(
     columns={
+        "indices": "Index membership",
         "symbol": "Symbol",
         "name": "Name",
         "market": "Market",

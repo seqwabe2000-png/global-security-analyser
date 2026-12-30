@@ -1,0 +1,2 @@
+asset_class,market,symbol,yf_ticker,name,gics_sector,industry,currency,market_cap_tier,market_cap_usd_bn,indices
+Index,Global,V2TX,V2TX.DE,STOXX 50 Volatility VSTOXX EUR,Volatility Indices,Volatility Indices,EUR,--,,

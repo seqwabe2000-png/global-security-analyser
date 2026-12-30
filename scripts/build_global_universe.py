@@ -107,6 +107,7 @@ nothing when running offline/curated-only. See README's "Known
 limitations" for the same point made to end users.
 """
 import os
+import re
 import sys
 import warnings
 
@@ -120,6 +121,7 @@ os.makedirs(UNIVERSE_DIR, exist_ok=True)
 COLUMNS = [
     "asset_class", "market", "symbol", "yf_ticker", "name",
     "gics_sector", "industry", "currency", "market_cap_tier", "market_cap_usd_bn",
+    "indices",
 ]
 
 # --------------------------------------------------------------------------
@@ -951,6 +953,142 @@ EQUITY_FALLBACKS = {
 }
 
 
+# ==========================================================================
+# Watchlist seeds -- the user's broker watchlist exports (Refinitiv-style
+# symbols such as QQQ.O / XLRE.K / .VXN) in data/seed/watchlists/*.csv.
+# Each file becomes a category: ETFs -> asset class "ETF", indices ->
+# "Index", single stocks -> "Equity". Drop a new export in that folder and
+# rerun this script to add more.
+# ==========================================================================
+WATCHLIST_SEED_DIR = os.path.join(DATA_DIR, "seed", "watchlists")
+
+# Refinitiv symbol -> Yahoo Finance ticker, where it isn't just "drop the suffix"
+WATCHLIST_SYMBOL_MAP = {
+    "VIX": "^VIX", ".VXN": "^VXN", ".MOVE": "^MOVE", ".V2TX": "V2TX.DE", ".VXEEM": "^VXEEM",
+    ".OVX": "^OVX", ".GVZ": "^GVZ", ".EVZ": "^EVZ", ".COR3M": "^COR3M", ".COR6M": "^COR6M",
+    ".COR9M": "^COR9M", ".SKEWX": "^SKEW", ".SOX": "^SOX", ".DJUSME": "^DJUSME",
+    # MSCI country indices aren't on Yahoo -- use the tracking ETF instead
+    ".MIPT00000PEU": "PGAL", ".MIEG00000PEG": "EGPT",
+}
+WATCHLIST_NAME_OVERRIDE = {"PGAL": "Global X MSCI Portugal ETF (proxy for MSCI Portugal)",
+                           "EGPT": "VanEck Egypt Index ETF (proxy for MSCI Egypt)"}
+_STOCK_WORDS = (" inc", " corp", " ltd", " co ltd", " company", " nv", " a/s", " holdings", "incorporated",
+                "corporation", "machines", "manufacturing", "platforms", "technologies")
+_SUFFIX_CCY = {".KS": ("KRW", "South Korea"), ".DE": ("EUR", "Global"), ".JO": ("ZAR", "South Africa")}
+
+
+def _yahoo_from_refinitiv(sym: str) -> str:
+    sym = str(sym).strip()
+    if sym in WATCHLIST_SYMBOL_MAP:
+        return WATCHLIST_SYMBOL_MAP[sym]
+    if sym.startswith("."):
+        return "^" + sym[1:]
+    return re.sub(r"\.(O|K|PK|N|P|A)$", "", sym)
+
+
+def load_watchlist_seeds():
+    rows = []
+    if not os.path.isdir(WATCHLIST_SEED_DIR):
+        return rows
+    # Files listed first win when a ticker appears in several watchlists (most specific category first).
+    priority = ["US_Sectors", "Volatility_Indices", "US_Equity_Style_ETFs", "Country_ETFs", "US_Industries_ETFs"]
+    files = sorted(os.listdir(WATCHLIST_SEED_DIR),
+                   key=lambda f: (priority.index(os.path.splitext(f)[0]) if os.path.splitext(f)[0] in priority else 99, f))
+    for f in files:
+        if not f.lower().endswith(".csv"):
+            continue
+        category = os.path.splitext(f)[0].replace("_", " ")
+        try:
+            wl = pd.read_csv(os.path.join(WATCHLIST_SEED_DIR, f))
+        except Exception as e:
+            print(f"[watchlists] could not read {f}: {e}")
+            continue
+        for _, r in wl.iterrows():
+            sym, name = str(r.get("Symbol", "")).strip(), str(r.get("Name", "")).strip()
+            if not sym or sym == "nan":
+                continue
+            yft = _yahoo_from_refinitiv(sym)
+            name = WATCHLIST_NAME_OVERRIDE.get(yft, name)
+            low = f" {name.lower()} "
+            if yft.startswith("^") or yft.endswith("=X") or yft == "V2TX.DE":
+                ac = "Index"
+            elif any(w in low for w in ("etf", " fund", " trust", "shares")) and not any(w in low for w in (" inc ", " corp ")):
+                ac = "ETF"
+            elif any(w in low for w in _STOCK_WORDS) or yft.endswith(".KS"):
+                ac = "Equity"
+            else:
+                ac = "ETF"
+            ccy, market = "USD", "United States"
+            for suf, (c, m) in _SUFFIX_CCY.items():
+                if yft.endswith(suf):
+                    ccy, market = c, m
+            if ac == "Index" and yft.startswith("^"):
+                market = "United States" if yft != "V2TX.DE" else "Global"
+            rows.append({
+                "asset_class": ac, "market": market if ac != "ETF" else "United States",
+                "symbol": yft.lstrip("^").split(".")[0], "yf_ticker": yft, "name": name,
+                "gics_sector": category, "industry": category, "currency": ccy,
+                "market_cap_tier": "--", "market_cap_usd_bn": None,
+            })
+    return rows
+
+
+# ==========================================================================
+# Index membership (S&P 500, S&P 400, Nasdaq-100, Dow 30 from the US seed;
+# Russell 2000 / any other list from data/seed/index_members/*.csv, which
+# scripts/fetch_index_members.py downloads from iShares ETF holdings).
+# Stored as a ';'-separated `indices` column, e.g. "S&P 500;Nasdaq 100".
+# ==========================================================================
+INDEX_MEMBERS_DIR = os.path.join(DATA_DIR, "seed", "index_members")
+SEED_INDEX_LABELS = {"SP500": "S&P 500", "SP400": "S&P 400 (MidCap)", "NASDAQ100": "Nasdaq 100", "DOW30": "Dow Jones 30"}
+
+
+def load_index_memberships() -> dict:
+    """{yf_ticker: set(index labels)} from the US seed + index_members/*.csv
+    (columns: yf_ticker, name[, gics_sector, industry]; file name = label,
+    e.g. 'Russell 2000.csv')."""
+    out = {}
+    if os.path.exists(US_EQUITIES_SEED_PATH):
+        seed = pd.read_csv(US_EQUITIES_SEED_PATH)
+        for t, idx in zip(seed["yf_ticker"], seed.get("indices", pd.Series(dtype=str)).fillna("")):
+            for code in re.split(r"[;|]", str(idx)):
+                if code.strip() in SEED_INDEX_LABELS:
+                    out.setdefault(t, set()).add(SEED_INDEX_LABELS[code.strip()])
+    if os.path.isdir(INDEX_MEMBERS_DIR):
+        for f in os.listdir(INDEX_MEMBERS_DIR):
+            if f.endswith(".csv"):
+                label = os.path.splitext(f)[0]
+                try:
+                    m = pd.read_csv(os.path.join(INDEX_MEMBERS_DIR, f))
+                except Exception:
+                    continue
+                for t in m.get("yf_ticker", pd.Series(dtype=str)).dropna():
+                    out.setdefault(str(t), set()).add(label)
+    return out
+
+
+def index_member_extra_rows(existing: set) -> list:
+    """Members of index_members/*.csv lists that aren't in the universe yet
+    (e.g. most Russell 2000 small caps) -> new US equity rows."""
+    rows = []
+    if not os.path.isdir(INDEX_MEMBERS_DIR):
+        return rows
+    for f in sorted(os.listdir(INDEX_MEMBERS_DIR)):
+        if not f.endswith(".csv"):
+            continue
+        m = pd.read_csv(os.path.join(INDEX_MEMBERS_DIR, f))
+        for _, r in m.iterrows():
+            t = str(r.get("yf_ticker", "")).strip()
+            if not t or t in existing:
+                continue
+            existing.add(t)
+            rows.append({"asset_class": "Equity", "market": "United States", "symbol": t, "yf_ticker": t,
+                         "name": r.get("name", t), "gics_sector": r.get("gics_sector", "Unclassified") or "Unclassified",
+                         "industry": r.get("industry", "") or "", "currency": "USD",
+                         "market_cap_tier": "Small Cap", "market_cap_usd_bn": None})
+    return rows
+
+
 def build(use_live: bool = True):
     """use_live=True (default) tries Yahoo's live screener API first for
     every equity market and mutual funds, falling back to the curated
@@ -1020,8 +1158,22 @@ def build(use_live: bool = True):
     rows += _rows_per_currency("Currency", "Global", CURRENCIES)
     rows += _rows_per_currency("Bond/Rate", "United States", BONDS_RATES)
 
+    # --- ETFs / indices / extra stocks from the user's watchlist exports.
+    # Appended last, so a stock already in an equity list keeps its GICS row. ---
+    wl_rows = load_watchlist_seeds()
+    rows += wl_rows
+    if wl_rows:
+        source_log.append(f"Watchlist seeds (data/seed/watchlists): {len(wl_rows)} rows")
+
+    extra = index_member_extra_rows({r["yf_ticker"] for r in rows})
+    if extra:
+        rows += extra
+        source_log.append(f"Index-member lists (data/seed/index_members): {len(extra)} extra US names")
+
     df = pd.DataFrame(rows, columns=COLUMNS)
     df = df.drop_duplicates(subset=["yf_ticker"]).reset_index(drop=True)
+    members = load_index_memberships()
+    df["indices"] = [";".join(sorted(members.get(t, ()))) for t in df["yf_ticker"]]
 
     # Per-market/asset-class CSVs (editable, human-scannable) ...
     for (asset_class, market), sub in df.groupby(["asset_class", "market"]):

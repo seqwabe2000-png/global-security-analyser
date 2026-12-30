@@ -33,7 +33,7 @@ import streamlit as st
 BASE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 INSTRUMENTS_PATH = os.path.join(BASE, "data", "universe", "instruments.csv")
 
-ASSET_CLASS_ORDER = ["Equity", "Crypto", "Commodity", "Currency", "Bond/Rate", "Mutual Fund"]
+ASSET_CLASS_ORDER = ["Equity", "ETF", "Index", "Crypto", "Commodity", "Currency", "Bond/Rate", "Mutual Fund"]
 EQUITY_MARKET_ORDER = [
     "South Africa", "United States", "United Kingdom", "Germany", "Japan",
     "Canada", "Australia", "India", "Brazil", "China/Hong Kong",
@@ -121,7 +121,32 @@ def load_instruments() -> pd.DataFrame:
     editing any of the curated lists it's built from."""
     df = pd.read_csv(INSTRUMENTS_PATH)
     df["market_cap_usd_bn"] = pd.to_numeric(df["market_cap_usd_bn"], errors="coerce")
+    if "indices" not in df.columns:
+        df["indices"] = ""
+    df["indices"] = df["indices"].fillna("").astype(str)
     return df
+
+
+INDEX_ORDER = ["S&P 500", "Nasdaq 100", "Dow Jones 30", "S&P 400 (MidCap)", "Russell 1000", "Russell 2000"]
+
+
+def index_options(df: pd.DataFrame = None) -> list:
+    """Index-membership labels present in the universe (S&P 500, Nasdaq 100, ...)."""
+    df = df if df is not None else load_instruments()
+    present = {x for v in df["indices"] for x in v.split(";") if x}
+    return [i for i in INDEX_ORDER if i in present] + sorted(present - set(INDEX_ORDER))
+
+
+def filter_by_index(df: pd.DataFrame, labels) -> pd.DataFrame:
+    """Rows that belong to ANY of the given indices."""
+    if not labels:
+        return df
+    mask = df["indices"].apply(lambda v: any(l in v.split(";") for l in labels))
+    return df[mask]
+
+
+def members_of(label: str) -> pd.DataFrame:
+    return filter_by_index(load_instruments(), [label])
 
 
 def asset_classes(df: pd.DataFrame = None) -> list:
@@ -190,6 +215,13 @@ def picker(
     sel_mkt = sel_mkt or mkt_opts
 
     filtered = filter_instruments(df, sel_ac, sel_mkt)
+
+    idx_opts = index_options(filtered)
+    if idx_opts:
+        sel_idx = box.multiselect("Index membership", idx_opts, default=[], key=f"{key_prefix}_idx",
+                                  help="Keep only constituents of these indices (e.g. S&P 500, Nasdaq 100, Dow 30).")
+        if sel_idx:
+            filtered = filter_by_index(filtered, sel_idx)
 
     if show_sector_filter:
         sec_opts = sorted(filtered["gics_sector"].dropna().unique())

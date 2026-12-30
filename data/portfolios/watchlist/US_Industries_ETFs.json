@@ -1,0 +1,441 @@
+{
+  "name": "US_Industries_ETFs",
+  "kind": "watchlist",
+  "saved_at": "2026-09-29T07:27:30",
+  "notes": "Imported from broker watchlist export (US_Industries_ETFs.csv)",
+  "meta": {},
+  "holdings": [
+    {
+      "ticker": "DRAM",
+      "name": "Roundhill Memory ETF",
+      "account": "",
+      "category": "US Industries ETFs",
+      "value": null,
+      "weight": null
+    },
+    {
+      "ticker": "NLR",
+      "name": "VanEck Uranium and Nuclear ETF",
+      "account": "",
+      "category": "US Industries ETFs",
+      "value": null,
+      "weight": null
+    },
+    {
+      "ticker": "ESPO",
+      "name": "VanEck Video Gaming and eSports ETF",
+      "account": "",
+      "category": "US Industries ETFs",
+      "value": null,
+      "weight": null
+    },
+    {
+      "ticker": "GGME",
+      "name": "Invesco Next Gen Media and Gaming ETF",
+      "account": "",
+      "category": "US Industries ETFs",
+      "value": null,
+      "weight": null
+    },
+    {
+      "ticker": "XAR",
+      "name": "State Street\u00ae SPDR\u00ae S&P\u00ae Aerospace & Defense ETF",
+      "account": "",
+      "category": "US Industries ETFs",
+      "value": null,
+      "weight": null
+    },
+    {
+      "ticker": "MOO",
+      "name": "VanEck Agribusiness ETF",
+      "account": "",
+      "category": "US Industries ETFs",
+      "value": null,
+      "weight": null
+    },
+    {
+      "ticker": "JETS",
+      "name": "U.S. Global Jets ETF",
+      "account": "",
+      "category": "US Industries ETFs",
+      "value": null,
+      "weight": null
+    },
+    {
+      "ticker": "KBE",
+      "name": "State Street\u00ae SPDR\u00ae S&P\u00ae Bank ETF",
+      "account": "",
+      "category": "US Industries ETFs",
+      "value": null,
+      "weight": null
+    },
+    {
+      "ticker": "IBB",
+      "name": "iShares Biotechnology ETF",
+      "account": "",
+      "category": "US Industries ETFs",
+      "value": null,
+      "weight": null
+    },
+    {
+      "ticker": "IAI",
+      "name": "iShares U.S. Broker-Dealers & Securities Exchanges ETF",
+      "account": "",
+      "category": "US Industries ETFs",
+      "value": null,
+      "weight": null
+    },
+    {
+      "ticker": "GENZ",
+      "name": "VanEck Digital Native Economy ETF",
+      "account": "",
+      "category": "US Industries ETFs",
+      "value": null,
+      "weight": null
+    },
+    {
+      "ticker": "SKYY",
+      "name": "First Trust Cloud Computing ETF",
+      "account": "",
+      "category": "US Industries ETFs",
+      "value": null,
+      "weight": null
+    },
+    {
+      "ticker": "XLY",
+      "name": "State Street\u00ae Consumer Discretionary Select Sector SPDR\u00ae ETF",
+      "account": "",
+      "category": "US Industries ETFs",
+      "value": null,
+      "weight": null
+    },
+    {
+      "ticker": "XLP",
+      "name": "State Street\u00ae Consumer Staples Select Sector SPDR\u00ae ETF",
+      "account": "",
+      "category": "US Industries ETFs",
+      "value": null,
+      "weight": null
+    },
+    {
+      "ticker": "CIBR",
+      "name": "First Trust NASDAQ Cybersecurity ETF",
+      "account": "",
+      "category": "US Industries ETFs",
+      "value": null,
+      "weight": null
+    },
+    {
+      "ticker": "IHAK",
+      "name": "iShares Cybersecurity and Tech ETF",
+      "account": "",
+      "category": "US Industries ETFs",
+      "value": null,
+      "weight": null
+    },
+    {
+      "ticker": "BUG",
+      "name": "Global X Cybersecurity ETF",
+      "account": "",
+      "category": "US Industries ETFs",
+      "value": null,
+      "weight": null
+    },
+    {
+      "ticker": "EEM",
+      "name": "iShares MSCI Emerging Markets ETF",
+      "account": "",
+      "category": "US Industries ETFs",
+      "value": null,
+      "weight": null
+    },
+    {
+      "ticker": "XLE",
+      "name": "State Street\u00ae Energy Select Sector SPDR\u00ae ETF",
+      "account": "",
+      "category": "US Industries ETFs",
+      "value": null,
+      "weight": null
+    },
+    {
+      "ticker": "XLF",
+      "name": "State Street\u00ae Financial Select Sector SPDR\u00ae ETF",
+      "account": "",
+      "category": "US Industries ETFs",
+      "value": null,
+      "weight": null
+    },
+    {
+      "ticker": "PBJ",
+      "name": "Invesco Food & Beverage ETF",
+      "account": "",
+      "category": "US Industries ETFs",
+      "value": null,
+      "weight": null
+    },
+    {
+      "ticker": "GLD",
+      "name": "SPDR\u00ae Gold Shares",
+      "account": "",
+      "category": "US Industries ETFs",
+      "value": null,
+      "weight": null
+    },
+    {
+      "ticker": "GDX",
+      "name": "VanEck Gold Miners ETF",
+      "account": "",
+      "category": "US Industries ETFs",
+      "value": null,
+      "weight": null
+    },
+    {
+      "ticker": "XLV",
+      "name": "State Street\u00ae Health Care Select Sector SPDR\u00ae ETF",
+      "account": "",
+      "category": "US Industries ETFs",
+      "value": null,
+      "weight": null
+    },
+    {
+      "ticker": "XHE",
+      "name": "State Street\u00ae SPDR\u00ae S&P\u00ae Health Care Equipment ETF",
+      "account": "",
+      "category": "US Industries ETFs",
+      "value": null,
+      "weight": null
+    },
+    {
+      "ticker": "XHS",
+      "name": "State Street\u00ae SPDR\u00ae S&P\u00ae Health Care Services ETF",
+      "account": "",
+      "category": "US Industries ETFs",
+      "value": null,
+      "weight": null
+    },
+    {
+      "ticker": "XHB",
+      "name": "State Street\u00ae SPDR\u00ae S&P\u00ae Homebuilders ETF",
+      "account": "",
+      "category": "US Industries ETFs",
+      "value": null,
+      "weight": null
+    },
+    {
+      "ticker": "XLI",
+      "name": "State Street\u00ae Industrial Select Sector SPDR\u00ae ETF",
+      "account": "",
+      "category": "US Industries ETFs",
+      "value": null,
+      "weight": null
+    },
+    {
+      "ticker": "KIE",
+      "name": "State Street\u00ae SPDR\u00ae S&P\u00ae Insurance ETF",
+      "account": "",
+      "category": "US Industries ETFs",
+      "value": null,
+      "weight": null
+    },
+    {
+      "ticker": "FDN",
+      "name": "First Trust Dow Jones Internet Index Fund",
+      "account": "",
+      "category": "US Industries ETFs",
+      "value": null,
+      "weight": null
+    },
+    {
+      "ticker": "XLB",
+      "name": "State Street\u00ae Materials Select Sector SPDR\u00ae ETF",
+      "account": "",
+      "category": "US Industries ETFs",
+      "value": null,
+      "weight": null
+    },
+    {
+      "ticker": "XME",
+      "name": "State Street\u00ae SPDR\u00ae S&P\u00ae Metals & Mining ETF",
+      "account": "",
+      "category": "US Industries ETFs",
+      "value": null,
+      "weight": null
+    },
+    {
+      "ticker": "SOCL",
+      "name": "Global X Social Media ETF",
+      "account": "",
+      "category": "US Industries ETFs",
+      "value": null,
+      "weight": null
+    },
+    {
+      "ticker": "^DJUSME",
+      "name": "Dow Jones Media",
+      "account": "",
+      "category": "US Industries ETFs",
+      "value": null,
+      "weight": null
+    },
+    {
+      "ticker": "OIH",
+      "name": "VanEck Oil Services ETF",
+      "account": "",
+      "category": "US Industries ETFs",
+      "value": null,
+      "weight": null
+    },
+    {
+      "ticker": "IHE",
+      "name": "iShares U.S. Pharmaceuticals ETF",
+      "account": "",
+      "category": "US Industries ETFs",
+      "value": null,
+      "weight": null
+    },
+    {
+      "ticker": "KRE",
+      "name": "State Street\u00ae SPDR\u00ae S&P\u00ae Regional Banking ETF",
+      "account": "",
+      "category": "US Industries ETFs",
+      "value": null,
+      "weight": null
+    },
+    {
+      "ticker": "IYR",
+      "name": "iShares U.S. Real Estate ETF",
+      "account": "",
+      "category": "US Industries ETFs",
+      "value": null,
+      "weight": null
+    },
+    {
+      "ticker": "XRT",
+      "name": "State Street\u00ae SPDR\u00ae S&P\u00ae Retail ETF",
+      "account": "",
+      "category": "US Industries ETFs",
+      "value": null,
+      "weight": null
+    },
+    {
+      "ticker": "SMH",
+      "name": "VanEck Semiconductor ETF",
+      "account": "",
+      "category": "US Industries ETFs",
+      "value": null,
+      "weight": null
+    },
+    {
+      "ticker": "IYT",
+      "name": "iShares Transportation Average ETF",
+      "account": "",
+      "category": "US Industries ETFs",
+      "value": null,
+      "weight": null
+    },
+    {
+      "ticker": "SEA",
+      "name": "U.S. Global Sea to Sky Cargo ETF",
+      "account": "",
+      "category": "US Industries ETFs",
+      "value": null,
+      "weight": null
+    },
+    {
+      "ticker": "SLV",
+      "name": "iShares Silver Trust",
+      "account": "",
+      "category": "US Industries ETFs",
+      "value": null,
+      "weight": null
+    },
+    {
+      "ticker": "XSW",
+      "name": "State Street\u00ae SPDR\u00ae S&P\u00ae Software & Services ETF",
+      "account": "",
+      "category": "US Industries ETFs",
+      "value": null,
+      "weight": null
+    },
+    {
+      "ticker": "TAN",
+      "name": "Invesco Solar ETF",
+      "account": "",
+      "category": "US Industries ETFs",
+      "value": null,
+      "weight": null
+    },
+    {
+      "ticker": "SLX",
+      "name": "VanEck Steel ETF",
+      "account": "",
+      "category": "US Industries ETFs",
+      "value": null,
+      "weight": null
+    },
+    {
+      "ticker": "XLK",
+      "name": "State Street\u00ae Technology Select Sector SPDR\u00ae ETF",
+      "account": "",
+      "category": "US Industries ETFs",
+      "value": null,
+      "weight": null
+    },
+    {
+      "ticker": "IYZ",
+      "name": "iShares U.S. Telecommunications ETF",
+      "account": "",
+      "category": "US Industries ETFs",
+      "value": null,
+      "weight": null
+    },
+    {
+      "ticker": "CUT",
+      "name": "Invesco MSCI Global Timber ETF",
+      "account": "",
+      "category": "US Industries ETFs",
+      "value": null,
+      "weight": null
+    },
+    {
+      "ticker": "TLT",
+      "name": "iShares 20+ Year Treasury Bond ETF",
+      "account": "",
+      "category": "US Industries ETFs",
+      "value": null,
+      "weight": null
+    },
+    {
+      "ticker": "XTN",
+      "name": "State Street\u00ae SPDR\u00ae S&P\u00ae Transportation ETF",
+      "account": "",
+      "category": "US Industries ETFs",
+      "value": null,
+      "weight": null
+    },
+    {
+      "ticker": "UUP",
+      "name": "Invesco DB US Dollar Index Bullish Fund",
+      "account": "",
+      "category": "US Industries ETFs",
+      "value": null,
+      "weight": null
+    },
+    {
+      "ticker": "XLU",
+      "name": "State Street\u00ae Utilities Select Sector SPDR\u00ae ETF",
+      "account": "",
+      "category": "US Industries ETFs",
+      "value": null,
+      "weight": null
+    },
+    {
+      "ticker": "PHO",
+      "name": "Invesco Water Resources ETF",
+      "account": "",
+      "category": "US Industries ETFs",
+      "value": null,
+      "weight": null
+    }
+  ]
+}
