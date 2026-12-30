@@ -244,10 +244,12 @@ with tab_objs[ti]:
                  "Sharpe": s["sharpe"], "Sortino": s["sortino"], "Max drawdown": s["max_dd"],
                  f"VaR {cfg['conf']:.0%} {cfg['h']}d param": s["var_param"], f"VaR {cfg['conf']:.0%} {cfg['h']}d hist": s["var_hist"],
                  "CVaR hist": s["cvar_hist"], "Diversification ratio": s["div_ratio"], "Effective N": s["eff_n"],
-                 "Avg correlation (weighted)": s["avg_corr_weighted"]}
+                 "Portfolio correlation (equal wts)": s["avg_corr_equal"],
+                 "Portfolio correlation (weighted)": s["avg_corr_weighted"]}
             for b, bb in s["bench"].items():
                 r[f"Beta {b}"] = bb["beta_weighted"]
                 r[f"Tracking error {b}"] = bb["tracking_error"]
+                r[f"Correlation vs {b}"] = bb["correlation"]
             if live_value == live_value:
                 r[f"VaR {cfg['conf']:.0%} {cfg['h']}d (money, param)"] = s["var_param"] * live_value
             rows[n] = r
