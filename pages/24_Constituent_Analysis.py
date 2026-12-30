@@ -35,7 +35,9 @@ if kind != "any":
     options = list(dict.fromkeys(h["ticker"]))
     names = {r.ticker: (r.name or r.ticker)[:30] for r in h.itertuples()}
 else:
-    lab = {f"{r.symbol} — {r.name} ({r.market})": r.yf_ticker for r in instruments.itertuples()}
+    idx_f = c2.multiselect("Limit search to index members", uni.index_options(instruments), key="ca_idx")
+    pool = uni.filter_by_index(instruments, idx_f)
+    lab = {f"{r.symbol} — {r.name} ({r.market})": r.yf_ticker for r in pool.itertuples()}
     extra = c2.multiselect("Search instruments", sorted(lab), key="ca_any")
     typed = c2.text_input("or type tickers", key="ca_typed")
     options = [lab[x] for x in extra] + [t.strip().upper() for t in typed.split(",") if t.strip()]
@@ -74,14 +76,14 @@ if len(sel) == 1:
     r = md.returns[t].dropna()
     mu, sd = r.mean() * md.ppy, r.std() * np.sqrt(md.ppy)
     k = st.columns(6)
-    k[0].metric("Ann. return", pui.pct(mu))
-    k[1].metric("Ann. volatility", pui.pct(sd))
-    k[2].metric("Sharpe", pui.num((mu - md.rf_annual) / sd if sd else np.nan))
-    k[3].metric("Max drawdown", pui.pct(pf.max_drawdown(r)))
-    k[4].metric(f"VaR {cfg['conf']:.0%} {cfg['h']}d", pui.pct(pf.var_parametric(mu, sd, cfg["conf"], cfg["h"])))
+    k[0].metric("Ann. return", pui.pct(mu), help=pui.tip("ann_return"))
+    k[1].metric("Ann. volatility", pui.pct(sd), help=pui.tip("ann_vol"))
+    k[2].metric("Sharpe", pui.num((mu - md.rf_annual) / sd if sd else np.nan), help=pui.tip("sharpe"))
+    k[3].metric("Max drawdown", pui.pct(pf.max_drawdown(r)), help=pui.tip("mdd"))
+    k[4].metric(f"VaR {cfg['conf']:.0%} {cfg['h']}d", pui.pct(pf.var_parametric(mu, sd, cfg["conf"], cfg["h"])), help=pui.tip("var_param"))
     if s is not None and t in s["risk"].index:
         rc = s["risk"].loc[t]
-        pui.imetric(k[5], "Share of portfolio risk", pui.pct(rc["% risk"]), f"weight {pui.pct(rc['weight'])}")
+        pui.imetric(k[5], "Share of portfolio risk", pui.pct(rc["% risk"]), f"weight {pui.pct(rc['weight'])}", help=pui.tip("pct_risk"))
     pui.single_asset_tabs(t, md, names.get(t, t), key=f"ca_{t}", port_series=port_series)
     st.stop()
 
@@ -120,7 +122,7 @@ with tabs[0]:
     pts.index = [lbl(t) for t in pts.index]
     hl = {"Portfolio": (s["vol"], s["exp_return"])} if s is not None else None
     st.plotly_chart(pui.scatter_risk_return(pts, highlight=hl, h=420), width="stretch")
-    pui.formulas("Annualised return", "Annualised volatility", "Sharpe ratio", "Sortino ratio", "Parametric VaR", "Historical VaR")
+    pui.explain("obs", "ann_return", "cagr", "ann_vol", "sharpe", "sortino", "mdd", "skew", "kurtosis", "var_param", "var_hist", "beta", "corr", "weight", "pct_risk")
 
 with tabs[1]:
     P = md.prices_base[sel_ok]
@@ -134,6 +136,7 @@ with tabs[1]:
     st.plotly_chart(pui.line_chart(norm.iloc[:, :8], f"Cumulative return ({cfg['base']})", h=440), width="stretch")
     dd = pd.DataFrame({lbl(t): pf.drawdown_series(R[t]) for t in sel_ok})
     st.plotly_chart(pui.line_chart(dd.iloc[:, :8], "Drawdown", h=300), width="stretch")
+    pui.explain("returns", "fx", "mdd")
 
 with tabs[2]:
     corr = R.corr(min_periods=12)
@@ -148,7 +151,7 @@ with tabs[2]:
     f = pui.line_chart(rc, "Rolling correlation", pct_axis=False, h=300)
     f.update_yaxes(range=[-1, 1])
     st.plotly_chart(f, width="stretch")
-    pui.formulas("Correlation")
+    pui.explain("corr", "rolling")
 
 with tabs[3]:
     win_def = {"Daily": 63, "Weekly": 26, "Monthly": 12}[cfg["frequency"]]
@@ -179,7 +182,7 @@ with tabs[3]:
         rgd = pui.as_pct(rg, ["min", "median", "max", "current", "percentile of current"])
         st.dataframe(rgd.round(2), hide_index=True, width="stretch",
                      column_config=pui.pct_cols(rgd, ["min", "median", "max", "current", "percentile of current"]))
-    pui.formulas("Annualised volatility")
+    pui.explain("ann_vol", "rolling", "vol_pct")
 
 with tabs[4]:
     benches = md.bench_returns.copy()
@@ -197,7 +200,7 @@ with tabs[4]:
         st.plotly_chart(f, width="stretch")
         full = pd.DataFrame({b: {lbl(t): pf.beta_to(R[t], benches[b])[0] for t in sel_ok} for b in benches.columns})
         st.dataframe(full.round(3), width="stretch")
-    pui.formulas("Beta")
+    pui.explain("beta", "rolling")
 
 with tabs[5]:
     st.markdown("How do the selected names behave **as a group**? Weights are their current portfolio weights, rescaled "
@@ -214,18 +217,18 @@ with tabs[5]:
     ss = pf.portfolio_summary(md, ws / ws.sum(), cfg["conf"], cfg["h"], mc_sims=5000)
     if "error" not in ss:
         k = st.columns(6)
-        k[0].metric("Volatility", pui.pct(ss["vol"]))
-        k[1].metric("Exp. return", pui.pct(ss["exp_return"]))
-        k[2].metric("Sharpe", pui.num(ss["sharpe"]))
-        k[3].metric(f"VaR {cfg['conf']:.0%} {cfg['h']}d", pui.pct(ss["var_param"]))
-        k[4].metric("Avg correlation", pui.num(ss["avg_corr_equal"]))
-        k[5].metric("Diversification ratio", pui.num(ss["div_ratio"]))
+        k[0].metric("Volatility", pui.pct(ss["vol"]), help=pui.tip("port_vol"))
+        k[1].metric("Exp. return", pui.pct(ss["exp_return"]), help=pui.tip("exp_return"))
+        k[2].metric("Sharpe", pui.num(ss["sharpe"]), help=pui.tip("sharpe"))
+        k[3].metric(f"VaR {cfg['conf']:.0%} {cfg['h']}d", pui.pct(ss["var_param"]), help=pui.tip("var_param"))
+        k[4].metric("Avg correlation", pui.num(ss["avg_corr_equal"]), help=pui.tip("avg_corr_equal"))
+        k[5].metric("Diversification ratio", pui.num(ss["div_ratio"]), help=pui.tip("div_ratio"))
         st.plotly_chart(pui.bar_weight_vs_risk(ss["risk"], names), width="stretch")
         if s is not None:
             inport = s["risk"].reindex(sel_ok).dropna()
             st.markdown(f"Inside the full portfolio these {len(inport)} names are **{pui.pct(inport['weight'].sum(), 1)} of capital** "
                         f"and **{pui.pct(inport['% risk'].sum(), 1)} of total risk**.")
-    pui.formulas("Portfolio variance & volatility", "Risk contribution")
+    pui.explain("port_vol", "exp_return", "sharpe", "var_param", "avg_corr_equal", "div_ratio", "mctr", "ctr", "pct_risk")
 
 with tabs[6]:
     one = st.selectbox("Instrument", sel_ok, format_func=lambda t: f"{names.get(t, t)} ({t})", key="ca_one")
